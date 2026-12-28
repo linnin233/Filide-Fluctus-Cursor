@@ -95,8 +95,8 @@ impl MacCursorShapeWatcher {
             }
             if self.seed_gate.should_query(seed, confirm_unknown) {
                 self.last_poll = Instant::now();
-                self.seed_gate.mark_queried(seed);
                 if let Some(next) = macos::current_system_role(&self.templates) {
+                    self.seed_gate.mark_queried(seed);
                     self.observe(next);
                 }
             }
