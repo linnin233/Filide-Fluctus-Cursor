@@ -1,5 +1,7 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
+#[cfg(target_os = "linux")]
+mod linux_runtime;
 mod logging;
 #[cfg(target_os = "macos")]
 mod macos_runtime;
@@ -44,6 +46,14 @@ enum LaunchMode {
     },
     #[cfg(target_os = "macos")]
     MacMenu {
+        config: Option<String>,
+    },
+    #[cfg(target_os = "linux")]
+    LinuxX11Prototype {
+        config: Option<String>,
+    },
+    #[cfg(target_os = "linux")]
+    LinuxX11Runtime {
         config: Option<String>,
     },
     #[cfg(windows)]
@@ -91,7 +101,8 @@ fn resolve_config_path(explicit: Option<String>) -> PathBuf {
 }
 
 fn should_open_gui(args: &[String], importing: bool) -> bool {
-    args.iter().any(|a| a == "--gui") || (cfg!(target_os = "macos") && importing)
+    args.iter().any(|a| a == "--gui")
+        || (cfg!(any(target_os = "macos", target_os = "linux")) && importing)
 }
 
 #[cfg(target_os = "macos")]
@@ -105,7 +116,7 @@ fn menu_launch(args: &[String]) -> bool {
     true
 }
 
-#[cfg(any(windows, target_os = "macos"))]
+#[cfg(target_os = "macos")]
 fn unsupported_launch_mode() -> Result<LaunchMode> {
     Err(anyhow::anyhow!(
         "Unsupported startup mode on {}. Use --gui for shared settings, cursor packs, motion packs and live preview, or --capabilities for supported operations.",
@@ -168,11 +179,26 @@ fn parse_launch_mode(args: &[String]) -> Result<LaunchMode> {
             config: parse_arg(args, "--config"),
         });
     }
+    #[cfg(target_os = "linux")]
+    if args.iter().any(|a| a == "--linux-x11-prototype") {
+        return Ok(LaunchMode::LinuxX11Prototype {
+            config: parse_arg(args, "--config"),
+        });
+    }
+    #[cfg(target_os = "linux")]
+    if args.iter().any(|a| a == "--linux-x11-runtime") {
+        return Ok(LaunchMode::LinuxX11Runtime {
+            config: parse_arg(args, "--config"),
+        });
+    }
     #[cfg(windows)]
     {
-        return Ok(LaunchMode::Windows { import });
+        Ok(LaunchMode::Windows { import })
     }
-    unsupported_launch_mode()
+    #[cfg(not(windows))]
+    {
+        unsupported_launch_mode()
+    }
 }
 
 fn main() -> Result<()> {
@@ -231,11 +257,24 @@ fn main() -> Result<()> {
             let path = resolve_config_path(config);
             macos_session::run(path)
         }
+        #[cfg(target_os = "linux")]
+        LaunchMode::LinuxX11Prototype { config } => {
+            logging::init();
+            let path = resolve_config_path(config);
+            let seconds = linux_runtime::parse_seconds(&args)?;
+            linux_runtime::run_x11(path, Some(seconds))
+        }
+        #[cfg(target_os = "linux")]
+        LaunchMode::LinuxX11Runtime { config } => {
+            logging::init();
+            let path = resolve_config_path(config);
+            linux_runtime::run_x11(path, None)
+        }
         #[cfg(windows)]
         LaunchMode::Windows { import } => windows::run(&args, import),
         #[cfg(not(any(windows, target_os = "macos")))]
         LaunchMode::Unsupported => anyhow::bail!(
-            "Unsupported startup mode on {}. Use --gui for shared settings, cursor packs, motion packs and live preview, or --capabilities for supported operations.",
+            "Unsupported startup mode on {}. Use --gui for shared settings/preview, --capabilities for supported operations, or --linux-x11-prototype [--seconds N] under X11.",
             std::env::consts::OS
         ),
     }

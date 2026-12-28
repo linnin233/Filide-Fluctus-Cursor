@@ -43,6 +43,18 @@ pub fn configure_gui_window_chrome() -> Result<(), ServiceError> {
     Ok(())
 }
 
+/// Strips Windows `\\?\` verbatim prefixes so `explorer.exe` opens canonicalized paths cleanly.
+#[cfg(any(windows, test))]
+pub(crate) fn normalize_windows_explorer_path(raw: &str) -> String {
+    if let Some(unc) = raw.strip_prefix(r"\\?\UNC\") {
+        format!(r"\\{unc}")
+    } else if let Some(rest) = raw.strip_prefix(r"\\?\") {
+        rest.to_owned()
+    } else {
+        raw.to_owned()
+    }
+}
+
 #[derive(Debug)]
 pub struct DesktopServices;
 
@@ -50,44 +62,52 @@ impl PlatformServices for DesktopServices {
     fn backend(&self) -> BackendDescriptor {
         #[cfg(windows)]
         {
-            return BackendDescriptor::native_runtime_available(BackendId::Windows);
+            BackendDescriptor::native_runtime_available(BackendId::Windows)
         }
         #[cfg(target_os = "macos")]
         {
-            return BackendDescriptor::native_runtime_experimental(BackendId::MacOs);
+            BackendDescriptor::native_runtime_experimental(BackendId::MacOs)
         }
         #[cfg(target_os = "linux")]
         {
-            let id = match std::env::var("XDG_SESSION_TYPE").as_deref() {
-                Ok("x11") => BackendId::LinuxX11,
-                Ok("wayland") => BackendId::LinuxWayland,
-                _ => BackendId::LinuxUnknown,
-            };
-            return BackendDescriptor::native_runtime_planned(id);
+            cursor_platform_linux::services::LinuxServices.backend()
         }
-        #[allow(unreachable_code)]
-        BackendDescriptor::shared_only(BackendId::Unsupported)
+        #[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
+        {
+            BackendDescriptor::shared_only(BackendId::Unsupported)
+        }
     }
 
     fn paths(&self) -> AppPaths {
         AppPaths::discover()
     }
     fn capabilities(&self) -> PlatformCapabilities {
-        let base = {
-            #[cfg(windows)]
-            {
-                cursor_platform_win::services::WindowsServices.capabilities()
+        #[cfg(windows)]
+        {
+            let base = cursor_platform_win::services::WindowsServices.capabilities();
+            PlatformCapabilities {
+                cursor_overlay: true,
+                file_dialogs: true,
+                https: true,
+                ..base
             }
-            #[cfg(not(windows))]
-            {
-                PlatformCapabilities::default()
+        }
+        #[cfg(target_os = "macos")]
+        {
+            PlatformCapabilities {
+                cursor_overlay: true,
+                file_dialogs: true,
+                https: true,
+                ..PlatformCapabilities::default()
             }
-        };
-        PlatformCapabilities {
-            cursor_overlay: cfg!(any(windows, target_os = "macos")),
-            file_dialogs: cfg!(any(windows, target_os = "macos")),
-            https: cfg!(any(windows, target_os = "macos")),
-            ..base
+        }
+        #[cfg(target_os = "linux")]
+        {
+            cursor_platform_linux::services::LinuxServices.capabilities()
+        }
+        #[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
+        {
+            PlatformCapabilities::default()
         }
     }
     fn diagnostics(&self) -> PlatformDiagnostics {
@@ -95,7 +115,11 @@ impl PlatformServices for DesktopServices {
         {
             cursor_platform_win::services::WindowsServices.diagnostics()
         }
-        #[cfg(not(windows))]
+        #[cfg(target_os = "linux")]
+        {
+            cursor_platform_linux::services::LinuxServices.diagnostics()
+        }
+        #[cfg(not(any(windows, target_os = "linux")))]
         {
             PlatformDiagnostics {
                 os_version: std::env::consts::OS.into(),
@@ -118,8 +142,11 @@ impl PlatformServices for DesktopServices {
                 }
             })
         }
-        #[cfg(not(windows))]
-        #[cfg(not(target_os = "macos"))]
+        #[cfg(target_os = "linux")]
+        {
+            cursor_platform_linux::services::LinuxServices.http_get_bytes(url, max_bytes)
+        }
+        #[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
         {
             let _ = (url, max_bytes);
             Err(ServiceError::Unsupported("HTTPS"))
@@ -142,24 +169,41 @@ impl PlatformServices for DesktopServices {
                 dialog.pick_file()
             })
         }
-        #[cfg(not(any(windows, target_os = "macos")))]
+        #[cfg(target_os = "linux")]
+        {
+            cursor_platform_linux::services::LinuxServices.pick_file(kind)
+        }
+        #[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
         {
             let _ = kind;
             Err(ServiceError::Unsupported("file dialogs"))
         }
     }
     fn open_folder(&self, path: &Path) -> Result<(), ServiceError> {
-        std::fs::create_dir_all(path)?;
-        #[cfg(windows)]
-        let command = "explorer.exe";
-        #[cfg(target_os = "macos")]
-        let command = "open";
-        #[cfg(not(any(windows, target_os = "macos")))]
-        let command = "xdg-open";
-        // Canonical absolute paths cannot be interpreted as command options.
-        let path = std::fs::canonicalize(path)?;
-        std::process::Command::new(command).arg(path).spawn()?;
-        Ok(())
+        #[cfg(target_os = "linux")]
+        {
+            cursor_platform_linux::services::LinuxServices.open_folder(path)
+        }
+        #[cfg(not(target_os = "linux"))]
+        {
+            std::fs::create_dir_all(path)?;
+            #[cfg(windows)]
+            let command = "explorer.exe";
+            #[cfg(target_os = "macos")]
+            let command = "open";
+            #[cfg(not(any(windows, target_os = "macos")))]
+            let command = "xdg-open";
+            // Canonical absolute paths cannot be interpreted as command options.
+            let canonical = std::fs::canonicalize(path)?;
+            #[cfg(windows)]
+            let arg = std::path::PathBuf::from(normalize_windows_explorer_path(
+                &canonical.to_string_lossy(),
+            ));
+            #[cfg(not(windows))]
+            let arg = canonical;
+            std::process::Command::new(command).arg(arg).spawn()?;
+            Ok(())
+        }
     }
 }
 
@@ -198,11 +242,17 @@ mod tests {
             services.capabilities().cursor_overlay,
             cfg!(any(windows, target_os = "macos"))
         );
+        #[cfg(target_os = "linux")]
+        assert_eq!(
+            services.capabilities().https,
+            cursor_platform_linux::http::is_available()
+        );
+        #[cfg(not(target_os = "linux"))]
         assert_eq!(
             services.capabilities().https,
             cfg!(any(windows, target_os = "macos"))
         );
-        #[cfg(not(any(windows, target_os = "macos")))]
+        #[cfg(not(any(windows, target_os = "macos", target_os = "linux")))]
         {
             assert!(matches!(
                 services.http_get_bytes("https://example.com", 1),
@@ -211,5 +261,21 @@ mod tests {
             assert_eq!(services.diagnostics().elevated, None);
             assert_eq!(services.diagnostics().system_dpi, None);
         }
+    }
+
+    #[test]
+    fn strips_windows_verbatim_prefix_for_explorer() {
+        assert_eq!(
+            normalize_windows_explorer_path(r"\\?\C:\Users\Test\packs"),
+            r"C:\Users\Test\packs"
+        );
+        assert_eq!(
+            normalize_windows_explorer_path(r"\\?\UNC\server\share\packs"),
+            r"\\server\share\packs"
+        );
+        assert_eq!(
+            normalize_windows_explorer_path(r"C:\plain\path"),
+            r"C:\plain\path"
+        );
     }
 }
