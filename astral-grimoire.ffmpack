@@ -1,0 +1,4344 @@
+{
+  "format_version": 3,
+  "name": "星穹器物志",
+  "version": "3.1.0",
+  "author": "Antigravity",
+  "min_ffc_version": "2.4.1",
+  "motions": [
+    {
+      "id": "ag-astral-bow",
+      "name": "星穹拉弓",
+      "description": "长按时凝聚双翼星弓、拉满弓弦并凝出破空光箭与瞄准法阵，松手轻盈回卷。",
+      "applies_to": ["long_press"],
+      "pivot": "hotspot",
+      "playback": {
+        "duration_ms": 850,
+        "direction": "normal",
+        "repeat": "once",
+        "hold": "end",
+        "release": {
+          "mode": "rewind",
+          "duration_ms": 220
+        }
+      },
+      "params": [
+        {
+          "key": "strength",
+          "type": "float",
+          "label": "拉弓蓄力幅度",
+          "group": "动作",
+          "default": 1.0,
+          "min": 0.3,
+          "max": 1.6,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "duration_ms",
+          "type": "float",
+          "label": "拉满时长",
+          "group": "节奏",
+          "default": 850.0,
+          "min": 300.0,
+          "max": 2000.0,
+          "step": 20.0,
+          "unit": " ms"
+        },
+        {
+          "key": "release_ms",
+          "type": "float",
+          "label": "回卷时长",
+          "group": "节奏",
+          "default": 220.0,
+          "min": 80.0,
+          "max": 800.0,
+          "step": 10.0,
+          "unit": " ms"
+        },
+        {
+          "key": "release_mode",
+          "type": "enum",
+          "label": "松手行为",
+          "group": "节奏",
+          "default": "rewind",
+          "options": [
+            { "value": "rewind", "label": "平滑回卷" },
+            { "value": "snap", "label": "立即收起" },
+            { "value": "finish", "label": "播放完成" }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "name": "轻快速射",
+          "values": { "strength": 0.85, "duration_ms": 560.0, "release_ms": 150.0, "release_mode": "snap" }
+        },
+        {
+          "name": "满月神射",
+          "values": { "strength": 1.25, "duration_ms": 1050.0, "release_ms": 280.0, "release_mode": "rewind" }
+        }
+      ],
+      "channels": {
+        "translate_along": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.0], [0.3, 0.4], [0.88, 3.0], [1.0, 3.0]],
+          "amount": "strength"
+        },
+        "scale_along": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [0.88, 0.92], [1.0, 0.92]],
+          "amount": "strength"
+        },
+        "scale_across": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [0.88, 1.05], [1.0, 1.05]],
+          "amount": "strength"
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -4.0],
+          "radius": 21.0,
+          "start_deg": -90.0,
+          "sweep_deg": -72.0,
+          "squash_y": 0.72,
+          "stroke_width": 3.6,
+          "cap": "round",
+          "color": [14, 165, 233],
+          "window": [0.0, 0.36],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.08, 1.0], [1.0, 1.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -4.0],
+          "radius": 21.0,
+          "start_deg": -90.0,
+          "sweep_deg": 72.0,
+          "squash_y": 0.72,
+          "stroke_width": 3.6,
+          "cap": "round",
+          "color": [14, 165, 233],
+          "window": [0.0, 0.36],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.08, 1.0], [1.0, 1.0]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "from": [-19.97, -8.67],
+          "to": [0.0, -8.67],
+          "stroke_width": 1.8,
+          "cap": "round",
+          "color": [56, 189, 248],
+          "window": [0.26, 0.88],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.95], [1.0, 0.95]] },
+            "to_y": { "interpolation": "smoothstep", "keys": [[0.0, -8.67], [0.18, -8.67], [1.0, 2.0]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "from": [19.97, -8.67],
+          "to": [0.0, -8.67],
+          "stroke_width": 1.8,
+          "cap": "round",
+          "color": [56, 189, 248],
+          "window": [0.26, 0.88],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.95], [1.0, 0.95]] },
+            "to_y": { "interpolation": "smoothstep", "keys": [[0.0, -8.67], [0.18, -8.67], [1.0, 2.0]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "from": [0.0, -8.67],
+          "to": [0.0, -37.0],
+          "stroke_width": 6.4,
+          "cap": "round",
+          "color": [56, 189, 248],
+          "blend_mode": "add",
+          "window": [0.3, 0.9],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [0.22, 1.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 0.6], [1.0, 0.65]] },
+            "from_y": { "interpolation": "smoothstep", "keys": [[0.0, -8.67], [0.22, -8.67], [1.0, 2.0]] },
+            "to_y": { "interpolation": "smoothstep", "keys": [[0.0, -37.0], [0.22, -37.0], [1.0, -30.5]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "from": [0.0, -8.67],
+          "to": [0.0, -37.0],
+          "stroke_width": 2.3,
+          "cap": "round",
+          "color": [254, 243, 199],
+          "window": [0.3, 0.9],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [0.22, 1.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.12, 1.0], [1.0, 1.0]] },
+            "from_y": { "interpolation": "smoothstep", "keys": [[0.0, -8.67], [0.22, -8.67], [1.0, 2.0]] },
+            "to_y": { "interpolation": "smoothstep", "keys": [[0.0, -37.0], [0.22, -37.0], [1.0, -30.5]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -24.5],
+          "radius": 9.0,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "squash_y": 0.36,
+          "stroke_width": 1.8,
+          "cap": "round",
+          "color": [245, 158, 11],
+          "window": [0.56, 1.0],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 3.5], [1.0, 9.8]] },
+            "start_deg": { "keys": [[0.0, 0.0], [1.0, 180.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.95], [1.0, 0.92]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, 0.0],
+          "radius": 4.5,
+          "start_deg": -142.0,
+          "sweep_deg": 104.0,
+          "squash_y": 1.3,
+          "stroke_width": 2.4,
+          "cap": "round",
+          "color": [245, 158, 11],
+          "window": [0.3, 0.9],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "translate_y": { "interpolation": "smoothstep", "keys": [[0.0, -31.15], [0.22, -31.15], [1.0, -24.65]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.18, 0.0], [0.28, 1.0], [1.0, 1.0]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 10,
+          "shape": "star",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -28.0],
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 4.0,
+          "speed_max": 14.0,
+          "size_start": 2.0,
+          "size_end": 0.9,
+          "gravity_y": 0.0,
+          "seed": 101,
+          "life_stagger": 0.55,
+          "color": [251, 191, 36],
+          "window": [0.35, 1.0],
+          "window_outside": "hold",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.25, 0.9], [1.0, 0.65]] }
+          }
+        },
+        {
+          "count": 12,
+          "shape": "line",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -32.0],
+          "angle_deg": 90.0,
+          "spread_deg": 46.0,
+          "speed_min": 10.0,
+          "speed_max": 24.0,
+          "size_start": 2.0,
+          "size_end": 0.3,
+          "gravity_y": 0.0,
+          "seed": 102,
+          "life_stagger": 0.45,
+          "color": [56, 189, 248],
+          "window": [0.42, 0.96],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.9], [0.8, 0.6], [1.0, 0.0]] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ag-void-eclipse",
+      "name": "黑洞日蚀",
+      "description": "长按时以视觉中心展开奇点视界、前后遮挡的炽焰吸积盘、引力透镜与两极喷流。",
+      "applies_to": ["long_press"],
+      "pivot": "visual-center",
+      "playback": {
+        "duration_ms": 950,
+        "direction": "normal",
+        "repeat": "once",
+        "hold": "end",
+        "release": {
+          "mode": "rewind",
+          "duration_ms": 260
+        }
+      },
+      "params": [
+        {
+          "key": "strength",
+          "type": "float",
+          "label": "引力扭曲强度",
+          "group": "动作",
+          "default": 1.0,
+          "min": 0.3,
+          "max": 1.5,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "duration_ms",
+          "type": "float",
+          "label": "坍缩时长",
+          "group": "节奏",
+          "default": 950.0,
+          "min": 350.0,
+          "max": 2200.0,
+          "step": 25.0,
+          "unit": " ms"
+        },
+        {
+          "key": "release_ms",
+          "type": "float",
+          "label": "消散时长",
+          "group": "节奏",
+          "default": 260.0,
+          "min": 80.0,
+          "max": 900.0,
+          "step": 10.0,
+          "unit": " ms"
+        }
+      ],
+      "presets": [
+        {
+          "name": "微缩奇点",
+          "values": { "strength": 0.75, "duration_ms": 680.0, "release_ms": 180.0 }
+        },
+        {
+          "name": "深空吞噬",
+          "values": { "strength": 1.25, "duration_ms": 1150.0, "release_ms": 340.0 }
+        }
+      ],
+      "channels": {
+        "scale_uniform": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [0.5, 0.91], [1.0, 0.88]],
+          "amount": "strength"
+        },
+        "rotate_y_deg": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.0], [0.45, 26.0], [1.0, 0.0]],
+          "amount": "strength"
+        },
+        "hue_shift_deg": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.0], [1.0, -35.0]],
+          "amount": "strength"
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 29.0,
+          "start_deg": 182.0,
+          "sweep_deg": 176.0,
+          "squash_y": 0.3,
+          "tilt_deg": -18.0,
+          "stroke_width": 4.8,
+          "cap": "round",
+          "color": [234, 88, 12],
+          "wave": { "kind": "sine", "base": 0.0, "amplitude": 0.7, "frequency": 4.0, "phase": 0.0, "decay": 0.0 },
+          "window": [0.16, 0.88],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "wave_phase": { "keys": [[0.0, 0.0], [1.0, 1.6]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 0.92], [1.0, 0.92]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "from": [-9.0, -27.0],
+          "to": [9.0, 27.0],
+          "stroke_width": 2.2,
+          "cap": "round",
+          "color": [168, 85, 247],
+          "window": [0.42, 0.98],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "trim_start": { "interpolation": "smoothstep", "keys": [[0.0, 0.5], [1.0, 0.0]] },
+            "trim_end": { "interpolation": "smoothstep", "keys": [[0.0, 0.5], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.75], [1.0, 0.65]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 7.5,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 15.0,
+          "cap": "round",
+          "color": [18, 12, 34],
+          "window": [0.0, 0.44],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "scale": { "interpolation": "smoothstep", "keys": [[0.0, 0.12], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.12, 0.94], [1.0, 0.94]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 15.8,
+          "start_deg": -90.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 2.0,
+          "cap": "round",
+          "color": [251, 191, 36],
+          "window": [0.1, 0.58],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.12, 0.95], [1.0, 0.95]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 21.5,
+          "start_deg": 205.0,
+          "sweep_deg": 130.0,
+          "squash_y": 0.86,
+          "tilt_deg": -18.0,
+          "stroke_width": 2.4,
+          "cap": "round",
+          "color": [147, 51, 234],
+          "window": [0.34, 0.96],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.25, 0.78], [1.0, 0.78]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 29.0,
+          "start_deg": 2.0,
+          "sweep_deg": 176.0,
+          "squash_y": 0.3,
+          "tilt_deg": -18.0,
+          "stroke_width": 5.2,
+          "cap": "round",
+          "color": [249, 115, 22],
+          "wave": { "kind": "sine", "base": 0.0, "amplitude": 0.65, "frequency": 4.0, "phase": 0.0, "decay": 0.0 },
+          "window": [0.18, 0.88],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "wave_phase": { "keys": [[0.0, 0.0], [1.0, 1.6]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 0.95], [1.0, 0.95]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 25.0,
+          "start_deg": 12.0,
+          "sweep_deg": 156.0,
+          "squash_y": 0.28,
+          "tilt_deg": -18.0,
+          "stroke_width": 2.2,
+          "cap": "round",
+          "color": [254, 249, 195],
+          "blend_mode": "add",
+          "window": [0.28, 0.92],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.95], [1.0, 0.95]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 14,
+          "shape": "circle",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 14.0,
+          "speed_max": 30.0,
+          "size_start": 1.8,
+          "size_end": 0.4,
+          "gravity_y": 0.0,
+          "seed": 201,
+          "life_stagger": 0.65,
+          "color": [249, 115, 22],
+          "window": [0.24, 0.96],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.9], [0.8, 0.6], [1.0, 0.0]] }
+          }
+        },
+        {
+          "count": 10,
+          "shape": "star",
+          "layer": "front",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 16.0,
+          "speed_max": 32.0,
+          "size_start": 2.0,
+          "size_end": 0.8,
+          "gravity_y": 0.0,
+          "seed": 202,
+          "life_stagger": 0.55,
+          "color": [192, 132, 252],
+          "window": [0.35, 1.0],
+          "window_outside": "hold",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.25, 0.85], [1.0, 0.6]] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ag-plasma-trident",
+      "name": "雷霆三叉戟",
+      "description": "长按时自尖端炸开锯齿主雷柱，两侧绽放紫电弧冠与双戟尖。",
+      "applies_to": ["long_press"],
+      "pivot": "hotspot",
+      "playback": {
+        "duration_ms": 820,
+        "direction": "normal",
+        "repeat": "once",
+        "hold": "end",
+        "release": {
+          "mode": "rewind",
+          "duration_ms": 200
+        }
+      },
+      "params": [
+        {
+          "key": "strength",
+          "type": "float",
+          "label": "雷电震荡强度",
+          "group": "动作",
+          "default": 1.0,
+          "min": 0.2,
+          "max": 1.6,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "duration_ms",
+          "type": "float",
+          "label": "召唤时长",
+          "group": "节奏",
+          "default": 820.0,
+          "min": 300.0,
+          "max": 1800.0,
+          "step": 20.0,
+          "unit": " ms"
+        },
+        {
+          "key": "release_ms",
+          "type": "float",
+          "label": "消散时长",
+          "group": "节奏",
+          "default": 200.0,
+          "min": 60.0,
+          "max": 700.0,
+          "step": 10.0,
+          "unit": " ms"
+        }
+      ],
+      "presets": [
+        {
+          "name": "瞬雷",
+          "values": { "strength": 1.2, "duration_ms": 540.0, "release_ms": 140.0 }
+        },
+        {
+          "name": "苍穹雷暴",
+          "values": { "strength": 1.45, "duration_ms": 960.0, "release_ms": 260.0 }
+        }
+      ],
+      "channels": {
+        "stroke_scale": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [0.5, 1.24], [1.0, 1.18]],
+          "amount": "strength"
+        },
+        "wave_amplitude": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.0], [0.35, 1.2], [1.0, 0.5]],
+          "amount": "strength"
+        },
+        "scale_along": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [0.3, 0.94], [0.8, 1.04], [1.0, 1.04]],
+          "amount": "strength"
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "line",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "from": [0.0, -1.0],
+          "to": [0.0, -37.0],
+          "stroke_width": 7.4,
+          "cap": "round",
+          "color": [14, 165, 233],
+          "window": [0.0, 0.36],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.58], [1.0, 0.6]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "from": [0.0, -1.0],
+          "to": [0.0, -38.0],
+          "stroke_width": 2.4,
+          "cap": "round",
+          "color": [240, 249, 255],
+          "blend_mode": "add",
+          "wave": { "kind": "triangle", "base": 0.0, "amplitude": 1.5, "frequency": 5.5, "phase": 0.0, "decay": 0.0 },
+          "window": [0.0, 0.38],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "wave_phase": { "keys": [[0.0, 0.0], [1.0, 2.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.08, 1.0], [1.0, 1.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -21.0],
+          "radius": 13.0,
+          "start_deg": 15.0,
+          "sweep_deg": 150.0,
+          "squash_y": 0.62,
+          "stroke_width": 3.2,
+          "cap": "round",
+          "color": [99, 102, 241],
+          "window": [0.26, 0.56],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "trim_start": { "interpolation": "smoothstep", "keys": [[0.0, 0.5], [1.0, 0.0]] },
+            "trim_end": { "interpolation": "smoothstep", "keys": [[0.0, 0.5], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.08, 1.0], [1.0, 1.0]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "from": [-12.56, -18.91],
+          "to": [-13.6, -36.5],
+          "stroke_width": 2.8,
+          "cap": "round",
+          "color": [6, 182, 212],
+          "wave": { "kind": "triangle", "base": 0.0, "amplitude": 0.9, "frequency": 3.5, "phase": 0.0, "decay": 0.0 },
+          "window": [0.46, 0.82],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "wave_phase": { "keys": [[0.0, 0.0], [1.0, 1.6]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 1.0], [1.0, 1.0]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "from": [12.56, -18.91],
+          "to": [13.6, -36.5],
+          "stroke_width": 2.8,
+          "cap": "round",
+          "color": [6, 182, 212],
+          "wave": { "kind": "triangle", "base": 0.0, "amplitude": 0.9, "frequency": 3.5, "phase": 0.5, "decay": 0.0 },
+          "window": [0.46, 0.82],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "wave_phase": { "keys": [[0.0, 0.5], [1.0, 2.1]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 1.0], [1.0, 1.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -25.0],
+          "radius": 16.2,
+          "start_deg": -165.0,
+          "sweep_deg": 150.0,
+          "squash_y": 0.68,
+          "stroke_width": 1.5,
+          "cap": "round",
+          "color": [139, 92, 246],
+          "wave": { "kind": "triangle", "base": 0.0, "amplitude": 1.5, "frequency": 8.0, "phase": 0.0, "decay": 0.0 },
+          "window": [0.56, 0.96],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "wave_phase": { "keys": [[0.0, 0.0], [1.0, 2.2]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.85], [1.0, 0.8]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -11.0],
+          "radius": 10.0,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "squash_y": 0.38,
+          "stroke_width": 2.2,
+          "cap": "round",
+          "color": [56, 189, 248],
+          "window": [0.14, 0.56],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 4.0], [1.0, 21.0]] },
+            "opacity": { "keys": [[0.0, 0.9], [1.0, 0.0]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 14,
+          "shape": "line",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -26.0],
+          "angle_deg": -90.0,
+          "spread_deg": 150.0,
+          "speed_min": 10.0,
+          "speed_max": 22.0,
+          "size_start": 2.2,
+          "size_end": 0.3,
+          "gravity_y": 0.0,
+          "seed": 301,
+          "life_stagger": 0.5,
+          "color": [56, 189, 248],
+          "window": [0.32, 0.96],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 0.95], [0.8, 0.65], [1.0, 0.0]] }
+          }
+        },
+        {
+          "count": 10,
+          "shape": "star",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -22.0],
+          "angle_deg": -90.0,
+          "spread_deg": 240.0,
+          "speed_min": 8.0,
+          "speed_max": 18.0,
+          "size_start": 1.8,
+          "size_end": 0.7,
+          "gravity_y": 0.0,
+          "seed": 302,
+          "life_stagger": 0.55,
+          "color": [167, 139, 250],
+          "window": [0.46, 1.0],
+          "window_outside": "hold",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.25, 0.85], [1.0, 0.6]] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ag-seraph-wings",
+      "name": "光翼展开",
+      "description": "长按时背后逐层舒展三对金色炽天使羽翼，头顶浮现圣辉光环与飘落星羽。",
+      "applies_to": ["long_press"],
+      "pivot": "hotspot",
+      "playback": {
+        "duration_ms": 880,
+        "direction": "normal",
+        "repeat": "once",
+        "hold": "end",
+        "release": {
+          "mode": "rewind",
+          "duration_ms": 260
+        }
+      },
+      "params": [
+        {
+          "key": "strength",
+          "type": "float",
+          "label": "浮升幅度",
+          "group": "动作",
+          "default": 1.0,
+          "min": 0.2,
+          "max": 1.6,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "duration_ms",
+          "type": "float",
+          "label": "展翼时长",
+          "group": "节奏",
+          "default": 880.0,
+          "min": 350.0,
+          "max": 2000.0,
+          "step": 20.0,
+          "unit": " ms"
+        },
+        {
+          "key": "release_ms",
+          "type": "float",
+          "label": "收翼时长",
+          "group": "节奏",
+          "default": 260.0,
+          "min": 80.0,
+          "max": 800.0,
+          "step": 10.0,
+          "unit": " ms"
+        }
+      ],
+      "presets": [
+        {
+          "name": "轻羽初绽",
+          "values": { "strength": 0.75, "duration_ms": 620.0, "release_ms": 180.0 }
+        },
+        {
+          "name": "圣辉降临",
+          "values": { "strength": 1.3, "duration_ms": 1100.0, "release_ms": 340.0 }
+        }
+      ],
+      "channels": {
+        "translate_along": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.0], [1.0, -2.5]],
+          "amount": "strength"
+        },
+        "scale_uniform": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [1.0, 1.06]],
+          "amount": "strength"
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [-17.0, 11.0],
+          "radius": 17.5,
+          "start_deg": -15.0,
+          "sweep_deg": -135.0,
+          "squash_y": 0.65,
+          "tilt_deg": 16.0,
+          "stroke_width": 4.8,
+          "cap": "round",
+          "color": [245, 158, 11],
+          "window": [0.0, 0.46],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.95], [1.0, 0.95]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [17.0, 11.0],
+          "radius": 17.5,
+          "start_deg": 195.0,
+          "sweep_deg": 135.0,
+          "squash_y": 0.65,
+          "tilt_deg": -16.0,
+          "stroke_width": 4.8,
+          "cap": "round",
+          "color": [245, 158, 11],
+          "window": [0.0, 0.46],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.95], [1.0, 0.95]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [-14.5, 16.5],
+          "radius": 14.5,
+          "start_deg": -12.0,
+          "sweep_deg": -132.0,
+          "squash_y": 0.6,
+          "tilt_deg": 8.0,
+          "stroke_width": 3.6,
+          "cap": "round",
+          "color": [251, 191, 36],
+          "window": [0.16, 0.64],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.92], [1.0, 0.92]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [14.5, 16.5],
+          "radius": 14.5,
+          "start_deg": 192.0,
+          "sweep_deg": 132.0,
+          "squash_y": 0.6,
+          "tilt_deg": -8.0,
+          "stroke_width": 3.6,
+          "cap": "round",
+          "color": [251, 191, 36],
+          "window": [0.16, 0.64],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.92], [1.0, 0.92]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [-11.5, 21.5],
+          "radius": 11.5,
+          "start_deg": -10.0,
+          "sweep_deg": -125.0,
+          "squash_y": 0.56,
+          "tilt_deg": 0.0,
+          "stroke_width": 2.6,
+          "cap": "round",
+          "color": [234, 88, 12],
+          "window": [0.32, 0.8],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.88], [1.0, 0.88]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [11.5, 21.5],
+          "radius": 11.5,
+          "start_deg": 190.0,
+          "sweep_deg": 125.0,
+          "squash_y": 0.56,
+          "tilt_deg": 0.0,
+          "stroke_width": 2.6,
+          "cap": "round",
+          "color": [234, 88, 12],
+          "window": [0.32, 0.8],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.88], [1.0, 0.88]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -10.0],
+          "radius": 10.0,
+          "start_deg": -90.0,
+          "sweep_deg": 360.0,
+          "squash_y": 0.34,
+          "stroke_width": 2.2,
+          "cap": "round",
+          "color": [250, 204, 21],
+          "window": [0.46, 0.96],
+          "window_outside": "hold",
+          "tracks": {
+            "translate_y": { "interpolation": "smoothstep", "keys": [[0.0, 4.0], [1.0, 0.0]] },
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [0.6, 1.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 1.0], [1.0, 1.0]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 12,
+          "shape": "star",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, 0.0],
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 10.0,
+          "speed_max": 24.0,
+          "size_start": 2.1,
+          "size_end": 0.4,
+          "gravity_y": 12.0,
+          "seed": 401,
+          "life_stagger": 0.6,
+          "color": [251, 191, 36],
+          "window": [0.22, 0.96],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.9], [0.8, 0.6], [1.0, 0.0]] }
+          }
+        },
+        {
+          "count": 8,
+          "shape": "star",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -13.0],
+          "angle_deg": -90.0,
+          "spread_deg": 180.0,
+          "speed_min": 5.0,
+          "speed_max": 14.0,
+          "size_start": 1.6,
+          "size_end": 0.7,
+          "gravity_y": -4.0,
+          "seed": 402,
+          "life_stagger": 0.55,
+          "color": [253, 224, 71],
+          "window": [0.45, 1.0],
+          "window_outside": "hold",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.25, 0.85], [1.0, 0.6]] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ag-alchemist-circle",
+      "name": "炼金星阵",
+      "description": "长按时以翠金双环、符文波纹、内接圣三角与六芒星逐层构筑旋转炼金法阵。",
+      "applies_to": ["long_press"],
+      "pivot": "visual-center",
+      "playback": {
+        "duration_ms": 920,
+        "direction": "normal",
+        "repeat": "once",
+        "hold": "end",
+        "release": {
+          "mode": "rewind",
+          "duration_ms": 280
+        }
+      },
+      "params": [
+        {
+          "key": "strength",
+          "type": "float",
+          "label": "共鸣强度",
+          "group": "动作",
+          "default": 1.0,
+          "min": 0.2,
+          "max": 1.6,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "duration_ms",
+          "type": "float",
+          "label": "构阵时长",
+          "group": "节奏",
+          "default": 920.0,
+          "min": 350.0,
+          "max": 2200.0,
+          "step": 25.0,
+          "unit": " ms"
+        },
+        {
+          "key": "release_ms",
+          "type": "float",
+          "label": "散阵时长",
+          "group": "节奏",
+          "default": 280.0,
+          "min": 80.0,
+          "max": 900.0,
+          "step": 10.0,
+          "unit": " ms"
+        }
+      ],
+      "presets": [
+        {
+          "name": "瞬发铭文",
+          "values": { "strength": 0.85, "duration_ms": 600.0, "release_ms": 180.0 }
+        },
+        {
+          "name": "大炼成阵",
+          "values": { "strength": 1.3, "duration_ms": 1200.0, "release_ms": 360.0 }
+        }
+      ],
+      "channels": {
+        "scale_uniform": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [1.0, 1.04]],
+          "amount": "strength"
+        },
+        "stroke_scale": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [1.0, 1.18]],
+          "amount": "strength"
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 30.0,
+          "start_deg": -90.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 2.4,
+          "track_opacity": 0.16,
+          "cap": "round",
+          "color": [16, 185, 129],
+          "window": [0.0, 0.44],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, 90.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.08, 0.95], [1.0, 0.95]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 22.0,
+          "start_deg": 90.0,
+          "sweep_deg": -360.0,
+          "stroke_width": 1.7,
+          "cap": "round",
+          "color": [245, 158, 11],
+          "window": [0.12, 0.56],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, -120.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.95], [1.0, 0.95]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 26.0,
+          "start_deg": -90.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 1.4,
+          "cap": "round",
+          "color": [52, 211, 153],
+          "wave": { "kind": "sine", "base": 0.0, "amplitude": 1.9, "frequency": 12.0, "phase": 0.0, "decay": 0.0 },
+          "window": [0.22, 0.68],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, 60.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.85], [1.0, 0.85]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "from": [0.0, -22.0],
+          "to": [19.05, 11.0],
+          "stroke_width": 1.7,
+          "cap": "round",
+          "color": [245, 158, 11],
+          "window": [0.34, 0.8],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, 60.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.9], [1.0, 0.9]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "from": [19.05, 11.0],
+          "to": [-19.05, 11.0],
+          "stroke_width": 1.7,
+          "cap": "round",
+          "color": [245, 158, 11],
+          "window": [0.34, 0.8],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, 60.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.9], [1.0, 0.9]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "from": [-19.05, 11.0],
+          "to": [0.0, -22.0],
+          "stroke_width": 1.7,
+          "cap": "round",
+          "color": [245, 158, 11],
+          "window": [0.34, 0.8],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, 60.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.9], [1.0, 0.9]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 12.0,
+          "start_deg": -90.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 1.6,
+          "cap": "round",
+          "color": [16, 185, 129],
+          "wave": { "kind": "triangle", "base": 0.0, "amplitude": 3.6, "frequency": 6.0, "phase": 0.25, "decay": 0.0 },
+          "window": [0.46, 0.9],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, -60.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.12, 0.92], [1.0, 0.92]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 30.0,
+          "start_deg": -90.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 3.0,
+          "cap": "round",
+          "color": [253, 224, 71],
+          "blend_mode": "add",
+          "window": [0.68, 1.0],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "scale": { "interpolation": "smoothstep", "keys": [[0.0, 0.88], [0.5, 1.12], [1.0, 1.18]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.25, 0.9], [1.0, 0.0]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 12,
+          "shape": "star",
+          "layer": "front",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 10.0,
+          "speed_max": 24.0,
+          "size_start": 1.9,
+          "size_end": 0.7,
+          "gravity_y": -10.0,
+          "seed": 501,
+          "life_stagger": 0.6,
+          "color": [16, 185, 129],
+          "window": [0.42, 1.0],
+          "window_outside": "hold",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.25, 0.85], [1.0, 0.55]] }
+          }
+        },
+        {
+          "count": 8,
+          "shape": "square",
+          "layer": "front",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 14.0,
+          "speed_max": 26.0,
+          "size_start": 1.5,
+          "size_end": 0.3,
+          "gravity_y": -8.0,
+          "seed": 502,
+          "life_stagger": 0.5,
+          "color": [245, 158, 11],
+          "window": [0.5, 0.96],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.9], [0.8, 0.6], [1.0, 0.0]] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ag-railgun-charge",
+      "name": "轨道炮充能",
+      "description": "长按时展开双电磁导轨，三级线圈依次由橙转青充能，凝聚炽白等离子炮束。",
+      "applies_to": ["long_press"],
+      "pivot": "hotspot",
+      "playback": {
+        "duration_ms": 860,
+        "direction": "normal",
+        "repeat": "once",
+        "hold": "end",
+        "release": {
+          "mode": "rewind",
+          "duration_ms": 200
+        }
+      },
+      "params": [
+        {
+          "key": "strength",
+          "type": "float",
+          "label": "后坐力强度",
+          "group": "动作",
+          "default": 1.0,
+          "min": 0.2,
+          "max": 1.6,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "duration_ms",
+          "type": "float",
+          "label": "充能时长",
+          "group": "节奏",
+          "default": 860.0,
+          "min": 320.0,
+          "max": 2000.0,
+          "step": 20.0,
+          "unit": " ms"
+        },
+        {
+          "key": "release_ms",
+          "type": "float",
+          "label": "泄能时长",
+          "group": "节奏",
+          "default": 200.0,
+          "min": 60.0,
+          "max": 700.0,
+          "step": 10.0,
+          "unit": " ms"
+        }
+      ],
+      "presets": [
+        {
+          "name": "脉冲快充",
+          "values": { "strength": 0.9, "duration_ms": 580.0, "release_ms": 140.0 }
+        },
+        {
+          "name": "过载聚能",
+          "values": { "strength": 1.35, "duration_ms": 1080.0, "release_ms": 280.0 }
+        }
+      ],
+      "channels": {
+        "translate_along": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.0], [1.0, 2.4]],
+          "amount": "strength"
+        },
+        "scale_along": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [1.0, 0.93]],
+          "amount": "strength"
+        },
+        "stroke_scale": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [1.0, 1.2]],
+          "amount": "strength"
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "line",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "from": [-7.5, -3.0],
+          "to": [-7.5, -33.0],
+          "stroke_width": 2.8,
+          "cap": "square",
+          "color": [71, 85, 105],
+          "window": [0.0, 0.32],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.96], [1.0, 0.96]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "from": [7.5, -3.0],
+          "to": [7.5, -33.0],
+          "stroke_width": 2.8,
+          "cap": "square",
+          "color": [71, 85, 105],
+          "window": [0.0, 0.32],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.96], [1.0, 0.96]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -10.0],
+          "radius": 10.5,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "squash_y": 0.3,
+          "stroke_width": 2.1,
+          "cap": "round",
+          "color": [249, 115, 22],
+          "window": [0.2, 0.44],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "hue_shift_deg": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 175.0]] },
+            "scale": { "interpolation": "smoothstep", "keys": [[0.0, 0.65], [0.6, 1.08], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 0.95], [1.0, 0.95]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -19.5],
+          "radius": 10.5,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "squash_y": 0.3,
+          "stroke_width": 2.1,
+          "cap": "round",
+          "color": [249, 115, 22],
+          "window": [0.34, 0.58],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "hue_shift_deg": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 175.0]] },
+            "scale": { "interpolation": "smoothstep", "keys": [[0.0, 0.65], [0.6, 1.08], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 0.95], [1.0, 0.95]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -29.0],
+          "radius": 10.5,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "squash_y": 0.3,
+          "stroke_width": 2.1,
+          "cap": "round",
+          "color": [249, 115, 22],
+          "window": [0.48, 0.72],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "hue_shift_deg": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 175.0]] },
+            "scale": { "interpolation": "smoothstep", "keys": [[0.0, 0.65], [0.6, 1.08], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 0.95], [1.0, 0.95]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "from": [0.0, -3.0],
+          "to": [0.0, -34.5],
+          "stroke_width": 8.8,
+          "cap": "round",
+          "color": [14, 165, 233],
+          "window": [0.42, 0.94],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [0.55, 1.0], [1.0, 1.0]] },
+            "stroke_scale": { "interpolation": "smoothstep", "keys": [[0.0, 0.4], [0.7, 1.15], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 0.62], [1.0, 0.65]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "from": [0.0, -3.0],
+          "to": [0.0, -35.0],
+          "stroke_width": 2.8,
+          "cap": "round",
+          "color": [240, 249, 255],
+          "blend_mode": "add",
+          "wave": { "kind": "sine", "base": 0.0, "amplitude": 0.8, "frequency": 6.0, "phase": 0.0, "decay": 0.0 },
+          "window": [0.5, 0.98],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [0.5, 1.0], [1.0, 1.0]] },
+            "wave_phase": { "keys": [[0.0, 0.0], [1.0, 3.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.12, 1.0], [1.0, 1.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -33.0],
+          "radius": 11.5,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "squash_y": 0.34,
+          "stroke_width": 2.2,
+          "cap": "round",
+          "color": [56, 189, 248],
+          "window": [0.68, 1.0],
+          "window_outside": "hold",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 4.0], [1.0, 11.5]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.95], [1.0, 0.9]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 14,
+          "shape": "line",
+          "layer": "front",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -31.0],
+          "angle_deg": -90.0,
+          "spread_deg": 48.0,
+          "speed_min": 5.0,
+          "speed_max": 11.0,
+          "size_start": 2.0,
+          "size_end": 0.3,
+          "gravity_y": 0.0,
+          "seed": 601,
+          "life_stagger": 0.5,
+          "color": [14, 165, 233],
+          "window": [0.45, 0.96],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.95], [0.8, 0.65], [1.0, 0.0]] }
+          }
+        },
+        {
+          "count": 10,
+          "shape": "square",
+          "layer": "behind",
+          "space": "local",
+          "anchor": "hotspot",
+          "offset": [0.0, -14.0],
+          "angle_deg": 90.0,
+          "spread_deg": 110.0,
+          "speed_min": 8.0,
+          "speed_max": 18.0,
+          "size_start": 1.6,
+          "size_end": 0.3,
+          "gravity_y": 0.0,
+          "seed": 602,
+          "life_stagger": 0.55,
+          "color": [249, 115, 22],
+          "window": [0.35, 0.96],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.9], [0.8, 0.6], [1.0, 0.0]] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ag-katana-slash",
+      "name": "居合斩光",
+      "description": "单击时挥出凌厉的青色月牙刀光与白炽剑芯，溅射琥珀金火星。",
+      "applies_to": ["click"],
+      "pivot": "hotspot",
+      "playback": {
+        "duration_ms": 280,
+        "direction": "normal",
+        "repeat": "once",
+        "hold": "none",
+        "release": { "mode": "snap" }
+      },
+      "params": [
+        {
+          "key": "strength",
+          "type": "float",
+          "label": "斩击力度",
+          "group": "动作",
+          "default": 1.0,
+          "min": 0.2,
+          "max": 1.8,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "duration_ms",
+          "type": "float",
+          "label": "斩光时长",
+          "group": "节奏",
+          "default": 280.0,
+          "min": 120.0,
+          "max": 600.0,
+          "step": 10.0,
+          "unit": " ms"
+        }
+      ],
+      "presets": [
+        {
+          "name": "疾风一闪",
+          "values": { "strength": 0.9, "duration_ms": 210.0 }
+        },
+        {
+          "name": "满月拔刀",
+          "values": { "strength": 1.35, "duration_ms": 340.0 }
+        }
+      ],
+      "channels": {
+        "rotate_deg": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.0], [0.24, -13.0], [0.58, 5.0], [1.0, 0.0]],
+          "amount": "strength"
+        },
+        "scale_along": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [0.24, 0.88], [0.56, 1.05], [1.0, 1.0]],
+          "amount": "strength"
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "world",
+          "anchor": "hotspot",
+          "offset": [5.0, 7.0],
+          "radius": 25.0,
+          "start_deg": -145.0,
+          "sweep_deg": 115.0,
+          "squash_y": 0.52,
+          "tilt_deg": -32.0,
+          "stroke_width": 5.8,
+          "cap": "round",
+          "color": [2, 132, 199],
+          "window": [0.0, 0.82],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "trim_start": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [0.32, 0.0], [1.0, 0.92]] },
+            "trim_end": { "interpolation": "smoothstep", "keys": [[0.0, 0.08], [0.42, 1.0], [1.0, 1.0]] },
+            "stroke_scale": { "keys": [[0.0, 0.8], [0.35, 1.25], [1.0, 0.25]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.08, 0.95], [0.65, 0.88], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "world",
+          "anchor": "hotspot",
+          "offset": [5.0, 7.0],
+          "radius": 25.0,
+          "start_deg": -145.0,
+          "sweep_deg": 115.0,
+          "squash_y": 0.52,
+          "tilt_deg": -32.0,
+          "stroke_width": 2.2,
+          "cap": "round",
+          "color": [240, 249, 255],
+          "blend_mode": "add",
+          "window": [0.0, 0.72],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "trim_start": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [0.28, 0.0], [1.0, 0.94]] },
+            "trim_end": { "interpolation": "smoothstep", "keys": [[0.0, 0.1], [0.42, 1.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.08, 1.0], [0.6, 0.95], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "front",
+          "space": "world",
+          "anchor": "hotspot",
+          "from": [-20.0, 14.0],
+          "to": [20.0, -14.0],
+          "stroke_width": 2.2,
+          "cap": "round",
+          "color": [14, 165, 233],
+          "window": [0.06, 0.62],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "trim_start": { "interpolation": "smoothstep", "keys": [[0.0, 0.45], [0.4, 0.0], [1.0, 0.35]] },
+            "trim_end": { "interpolation": "smoothstep", "keys": [[0.0, 0.55], [0.4, 1.0], [1.0, 0.65]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.25, 0.95], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "hotspot",
+          "radius": 14.0,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 1.5,
+          "cap": "round",
+          "color": [56, 189, 248],
+          "window": [0.08, 0.88],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 5.0], [1.0, 22.0]] },
+            "opacity": { "keys": [[0.0, 0.72], [1.0, 0.0]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 10,
+          "shape": "line",
+          "layer": "front",
+          "space": "world",
+          "anchor": "hotspot",
+          "angle_deg": -35.0,
+          "spread_deg": 55.0,
+          "speed_min": 14.0,
+          "speed_max": 30.0,
+          "size_start": 2.2,
+          "size_end": 0.3,
+          "gravity_y": 18.0,
+          "seed": 701,
+          "life_stagger": 0.25,
+          "color": [245, 158, 11],
+          "window": [0.08, 0.96],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 1.0], [0.75, 0.75], [1.0, 0.0]] }
+          }
+        },
+        {
+          "count": 6,
+          "shape": "star",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "hotspot",
+          "angle_deg": 145.0,
+          "spread_deg": 70.0,
+          "speed_min": 10.0,
+          "speed_max": 22.0,
+          "size_start": 1.8,
+          "size_end": 0.3,
+          "gravity_y": 8.0,
+          "seed": 702,
+          "life_stagger": 0.3,
+          "color": [14, 165, 233],
+          "window": [0.12, 0.92],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.9], [0.75, 0.6], [1.0, 0.0]] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ag-portal-bloom",
+      "name": "异界折跃",
+      "description": "单击时展开倾斜品红折跃环、反向青弧与垂直裂隙光柱，迸出浮升晶尘。",
+      "applies_to": ["click"],
+      "pivot": "visual-center",
+      "playback": {
+        "duration_ms": 340,
+        "direction": "normal",
+        "repeat": "once",
+        "hold": "none",
+        "release": { "mode": "snap" }
+      },
+      "params": [
+        {
+          "key": "strength",
+          "type": "float",
+          "label": "折跃回弹",
+          "group": "动作",
+          "default": 1.0,
+          "min": 0.2,
+          "max": 1.6,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "duration_ms",
+          "type": "float",
+          "label": "折跃时长",
+          "group": "节奏",
+          "default": 340.0,
+          "min": 160.0,
+          "max": 700.0,
+          "step": 10.0,
+          "unit": " ms"
+        }
+      ],
+      "presets": [
+        {
+          "name": "短距闪烁",
+          "values": { "strength": 0.85, "duration_ms": 240.0 }
+        },
+        {
+          "name": "次元绽放",
+          "values": { "strength": 1.3, "duration_ms": 420.0 }
+        }
+      ],
+      "channels": {
+        "rotate_y_deg": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.0], [0.38, 28.0], [1.0, 0.0]],
+          "amount": "strength"
+        },
+        "scale_uniform": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [0.3, 0.91], [0.68, 1.04], [1.0, 1.0]],
+          "amount": "strength"
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "visual-center",
+          "radius": 21.0,
+          "start_deg": -90.0,
+          "sweep_deg": 360.0,
+          "squash_y": 0.44,
+          "tilt_deg": -22.0,
+          "stroke_width": 2.8,
+          "cap": "round",
+          "color": [217, 70, 239],
+          "window": [0.0, 0.92],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.2], [0.45, 1.0], [1.0, 1.0]] },
+            "scale": { "interpolation": "smoothstep", "keys": [[0.0, 0.45], [0.65, 1.15], [1.0, 1.32]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, 95.0]] },
+            "opacity": { "keys": [[0.0, 0.9], [0.6, 0.85], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "world",
+          "anchor": "visual-center",
+          "radius": 15.0,
+          "start_deg": 90.0,
+          "sweep_deg": -260.0,
+          "squash_y": 0.46,
+          "tilt_deg": -22.0,
+          "stroke_width": 2.0,
+          "cap": "round",
+          "color": [6, 182, 212],
+          "window": [0.06, 0.88],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [0.5, 1.0], [1.0, 1.0]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, -160.0]] },
+            "opacity": { "keys": [[0.0, 0.95], [0.65, 0.8], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "visual-center",
+          "from": [0.0, -24.0],
+          "to": [0.0, 24.0],
+          "stroke_width": 2.4,
+          "cap": "round",
+          "color": [192, 132, 252],
+          "window": [0.0, 0.62],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "trim_start": { "interpolation": "smoothstep", "keys": [[0.0, 0.5], [0.38, 0.0], [1.0, 0.45]] },
+            "trim_end": { "interpolation": "smoothstep", "keys": [[0.0, 0.5], [0.38, 1.0], [1.0, 0.55]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.25, 0.95], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "visual-center",
+          "radius": 24.0,
+          "start_deg": -90.0,
+          "sweep_deg": 360.0,
+          "squash_y": 0.44,
+          "tilt_deg": -22.0,
+          "stroke_width": 1.4,
+          "cap": "round",
+          "color": [139, 92, 246],
+          "wave": { "kind": "sine", "base": 0.0, "amplitude": 1.8, "frequency": 6.0, "phase": 0.0, "decay": 0.0 },
+          "window": [0.16, 1.0],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "wave_phase": { "keys": [[0.0, 0.0], [1.0, 2.0]] },
+            "scale": { "interpolation": "smoothstep", "keys": [[0.0, 0.6], [1.0, 1.25]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.25, 0.78], [1.0, 0.0]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 10,
+          "shape": "square",
+          "layer": "front",
+          "space": "world",
+          "anchor": "visual-center",
+          "angle_deg": -90.0,
+          "spread_deg": 120.0,
+          "speed_min": 10.0,
+          "speed_max": 24.0,
+          "size_start": 1.8,
+          "size_end": 0.3,
+          "gravity_y": -14.0,
+          "seed": 801,
+          "life_stagger": 0.3,
+          "color": [6, 182, 212],
+          "window": [0.06, 0.96],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.95], [0.75, 0.7], [1.0, 0.0]] }
+          }
+        },
+        {
+          "count": 6,
+          "shape": "star",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "visual-center",
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 12.0,
+          "speed_max": 24.0,
+          "size_start": 2.0,
+          "size_end": 0.3,
+          "gravity_y": -6.0,
+          "seed": 802,
+          "life_stagger": 0.35,
+          "color": [217, 70, 239],
+          "window": [0.1, 0.96],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.9], [0.75, 0.65], [1.0, 0.0]] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ag-petal-ripple",
+      "name": "落樱水纹",
+      "description": "单击时漾开五瓣樱花波纹与粉玫涟漪，飘落轻柔花瓣粒子。",
+      "applies_to": ["click"],
+      "pivot": "hotspot",
+      "playback": {
+        "duration_ms": 360,
+        "direction": "normal",
+        "repeat": "once",
+        "hold": "none",
+        "release": { "mode": "snap" }
+      },
+      "params": [
+        {
+          "key": "strength",
+          "type": "float",
+          "label": "弹性按压",
+          "group": "动作",
+          "default": 1.0,
+          "min": 0.2,
+          "max": 1.6,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "duration_ms",
+          "type": "float",
+          "label": "绽放时长",
+          "group": "节奏",
+          "default": 360.0,
+          "min": 180.0,
+          "max": 800.0,
+          "step": 10.0,
+          "unit": " ms"
+        }
+      ],
+      "presets": [
+        {
+          "name": "轻点涟漪",
+          "values": { "strength": 0.8, "duration_ms": 280.0 }
+        },
+        {
+          "name": "樱吹雪",
+          "values": { "strength": 1.25, "duration_ms": 480.0 }
+        }
+      ],
+      "channels": {
+        "scale_along": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [0.28, 0.87], [0.68, 1.05], [1.0, 1.0]],
+          "amount": "strength"
+        },
+        "scale_across": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [0.28, 1.08], [0.68, 0.97], [1.0, 1.0]],
+          "amount": "strength"
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "hotspot",
+          "radius": 18.0,
+          "start_deg": -90.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 2.4,
+          "cap": "round",
+          "color": [236, 72, 153],
+          "wave": { "kind": "sine", "base": 0.0, "amplitude": 3.4, "frequency": 5.0, "phase": 0.0, "decay": 0.0 },
+          "window": [0.0, 0.94],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 5.0], [1.0, 22.0]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, 42.0]] },
+            "wave_amplitude": { "interpolation": "smoothstep", "keys": [[0.0, 1.2], [0.5, 4.2], [1.0, 2.0]] },
+            "opacity": { "keys": [[0.0, 0.95], [0.6, 0.8], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "hotspot",
+          "radius": 24.0,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 1.6,
+          "cap": "round",
+          "color": [244, 114, 182],
+          "window": [0.16, 1.0],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 6.0], [1.0, 28.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.78], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "world",
+          "anchor": "hotspot",
+          "radius": 9.0,
+          "start_deg": -90.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 1.8,
+          "cap": "round",
+          "color": [251, 207, 232],
+          "window": [0.0, 0.48],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 2.5], [1.0, 11.5]] },
+            "opacity": { "keys": [[0.0, 0.95], [1.0, 0.0]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 10,
+          "shape": "circle",
+          "layer": "front",
+          "space": "world",
+          "anchor": "hotspot",
+          "angle_deg": -90.0,
+          "spread_deg": 280.0,
+          "speed_min": 8.0,
+          "speed_max": 20.0,
+          "size_start": 2.1,
+          "size_end": 0.6,
+          "gravity_y": 22.0,
+          "seed": 901,
+          "life_stagger": 0.35,
+          "color": [244, 114, 182],
+          "window": [0.08, 1.0],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.92], [0.75, 0.72], [1.0, 0.0]] }
+          }
+        },
+        {
+          "count": 6,
+          "shape": "star",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "hotspot",
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 12.0,
+          "speed_max": 24.0,
+          "size_start": 1.7,
+          "size_end": 0.3,
+          "gravity_y": 8.0,
+          "seed": 902,
+          "life_stagger": 0.3,
+          "color": [236, 72, 153],
+          "window": [0.06, 0.9],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.9], [0.75, 0.6], [1.0, 0.0]] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ag-radar-ping",
+      "name": "脉冲声呐",
+      "description": "自动跟随当前主题色种子：扩散声呐环配四象限战术锁定括号，收束归位。",
+      "applies_to": ["click"],
+      "pivot": "hotspot",
+      "playback": {
+        "duration_ms": 300,
+        "direction": "normal",
+        "repeat": "once",
+        "hold": "none",
+        "release": { "mode": "snap" }
+      },
+      "params": [
+        {
+          "key": "strength",
+          "type": "float",
+          "label": "收缩强度",
+          "group": "动作",
+          "default": 1.0,
+          "min": 0.2,
+          "max": 1.6,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "duration_ms",
+          "type": "float",
+          "label": "锁定周期",
+          "group": "节奏",
+          "default": 300.0,
+          "min": 140.0,
+          "max": 650.0,
+          "step": 10.0,
+          "unit": " ms"
+        }
+      ],
+      "presets": [
+        {
+          "name": "战术快锁",
+          "values": { "strength": 1.15, "duration_ms": 210.0 }
+        },
+        {
+          "name": "广域扫描",
+          "values": { "strength": 0.85, "duration_ms": 420.0 }
+        }
+      ],
+      "channels": {
+        "scale_uniform": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [0.28, 0.85], [0.68, 1.03], [1.0, 1.0]],
+          "amount": "strength"
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "hotspot",
+          "radius": 18.0,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 1.8,
+          "cap": "round",
+          "window": [0.0, 0.96],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 4.0], [1.0, 26.0]] },
+            "opacity": { "keys": [[0.0, 0.9], [0.55, 0.65], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "world",
+          "anchor": "hotspot",
+          "radius": 22.0,
+          "start_deg": -19.0,
+          "sweep_deg": 38.0,
+          "stroke_width": 2.8,
+          "cap": "butt",
+          "window": [0.0, 0.88],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 22.0], [0.6, 10.0], [1.0, 10.0]] },
+            "rotate_deg": { "interpolation": "smoothstep", "keys": [[0.0, -35.0], [1.0, 10.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 0.95], [0.7, 0.9], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "world",
+          "anchor": "hotspot",
+          "radius": 22.0,
+          "start_deg": 71.0,
+          "sweep_deg": 38.0,
+          "stroke_width": 2.8,
+          "cap": "butt",
+          "window": [0.0, 0.88],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 22.0], [0.6, 10.0], [1.0, 10.0]] },
+            "rotate_deg": { "interpolation": "smoothstep", "keys": [[0.0, -35.0], [1.0, 10.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 0.95], [0.7, 0.9], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "world",
+          "anchor": "hotspot",
+          "radius": 22.0,
+          "start_deg": 161.0,
+          "sweep_deg": 38.0,
+          "stroke_width": 2.8,
+          "cap": "butt",
+          "window": [0.0, 0.88],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 22.0], [0.6, 10.0], [1.0, 10.0]] },
+            "rotate_deg": { "interpolation": "smoothstep", "keys": [[0.0, -35.0], [1.0, 10.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 0.95], [0.7, 0.9], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "world",
+          "anchor": "hotspot",
+          "radius": 22.0,
+          "start_deg": 251.0,
+          "sweep_deg": 38.0,
+          "stroke_width": 2.8,
+          "cap": "butt",
+          "window": [0.0, 0.88],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 22.0], [0.6, 10.0], [1.0, 10.0]] },
+            "rotate_deg": { "interpolation": "smoothstep", "keys": [[0.0, -35.0], [1.0, 10.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 0.95], [0.7, 0.9], [1.0, 0.0]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 8,
+          "shape": "line",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "hotspot",
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 14.0,
+          "speed_max": 24.0,
+          "size_start": 1.9,
+          "size_end": 0.3,
+          "gravity_y": 0.0,
+          "seed": 1001,
+          "life_stagger": 0.2,
+          "window": [0.04, 0.88],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.9], [0.7, 0.6], [1.0, 0.0]] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ag-supernova-burst",
+      "name": "超新星爆发",
+      "description": "双击时先内爆蓄压，再 3D 自旋并炸开交叉星环、十字耀斑与三重星尘。",
+      "applies_to": ["double_click"],
+      "pivot": "visual-center",
+      "playback": {
+        "duration_ms": 460,
+        "direction": "normal",
+        "repeat": "once",
+        "hold": "none",
+        "release": { "mode": "snap" }
+      },
+      "params": [
+        {
+          "key": "strength",
+          "type": "float",
+          "label": "爆发幅度",
+          "group": "动作",
+          "default": 1.0,
+          "min": 0.3,
+          "max": 1.6,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "duration_ms",
+          "type": "float",
+          "label": "爆发时长",
+          "group": "节奏",
+          "default": 460.0,
+          "min": 240.0,
+          "max": 900.0,
+          "step": 20.0,
+          "unit": " ms"
+        }
+      ],
+      "presets": [
+        {
+          "name": "新星闪耀",
+          "values": { "strength": 0.85, "duration_ms": 340.0 }
+        },
+        {
+          "name": "群星崩裂",
+          "values": { "strength": 1.3, "duration_ms": 580.0 }
+        }
+      ],
+      "channels": {
+        "rotate_y_deg": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.0], [0.45, 180.0], [1.0, 360.0]],
+          "amount": "strength"
+        },
+        "scale_uniform": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [0.24, 0.72], [0.48, 1.24], [1.0, 1.0]],
+          "amount": "strength"
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "visual-center",
+          "radius": 26.0,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 2.4,
+          "cap": "round",
+          "color": [139, 92, 246],
+          "window": [0.0, 0.3],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 26.0], [1.0, 3.0]] },
+            "stroke_scale": { "keys": [[0.0, 0.7], [1.0, 1.6]] },
+            "opacity": { "keys": [[0.0, 0.4], [0.75, 0.95], [1.0, 0.2]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "visual-center",
+          "radius": 26.0,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 3.0,
+          "cap": "round",
+          "color": [245, 158, 11],
+          "window": [0.26, 0.95],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 4.0], [1.0, 31.0]] },
+            "stroke_scale": { "keys": [[0.0, 1.4], [1.0, 0.25]] },
+            "opacity": { "keys": [[0.0, 1.0], [0.65, 0.75], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "world",
+          "anchor": "visual-center",
+          "radius": 27.0,
+          "start_deg": -90.0,
+          "sweep_deg": 360.0,
+          "squash_y": 0.38,
+          "tilt_deg": -28.0,
+          "stroke_width": 2.1,
+          "cap": "round",
+          "color": [14, 165, 233],
+          "window": [0.28, 0.96],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "scale": { "interpolation": "smoothstep", "keys": [[0.0, 0.3], [1.0, 1.12]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, 80.0]] },
+            "opacity": { "keys": [[0.0, 0.95], [0.65, 0.75], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "visual-center",
+          "radius": 27.0,
+          "start_deg": 90.0,
+          "sweep_deg": 360.0,
+          "squash_y": 0.38,
+          "tilt_deg": 28.0,
+          "stroke_width": 2.1,
+          "cap": "round",
+          "color": [236, 72, 153],
+          "window": [0.28, 0.96],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "scale": { "interpolation": "smoothstep", "keys": [[0.0, 0.3], [1.0, 1.12]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, -80.0]] },
+            "opacity": { "keys": [[0.0, 0.95], [0.65, 0.75], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "front",
+          "space": "world",
+          "anchor": "visual-center",
+          "from": [-27.0, 0.0],
+          "to": [27.0, 0.0],
+          "stroke_width": 2.2,
+          "cap": "round",
+          "color": [253, 224, 71],
+          "blend_mode": "add",
+          "window": [0.26, 0.72],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "trim_start": { "interpolation": "smoothstep", "keys": [[0.0, 0.5], [0.35, 0.0], [1.0, 0.45]] },
+            "trim_end": { "interpolation": "smoothstep", "keys": [[0.0, 0.5], [0.35, 1.0], [1.0, 0.55]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.25, 0.95], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "front",
+          "space": "world",
+          "anchor": "visual-center",
+          "from": [0.0, -27.0],
+          "to": [0.0, 27.0],
+          "stroke_width": 2.2,
+          "cap": "round",
+          "color": [253, 224, 71],
+          "blend_mode": "add",
+          "window": [0.26, 0.72],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "trim_start": { "interpolation": "smoothstep", "keys": [[0.0, 0.5], [0.35, 0.0], [1.0, 0.45]] },
+            "trim_end": { "interpolation": "smoothstep", "keys": [[0.0, 0.5], [0.35, 1.0], [1.0, 0.55]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.25, 0.95], [1.0, 0.0]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 16,
+          "shape": "star",
+          "layer": "front",
+          "space": "world",
+          "anchor": "visual-center",
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 14.0,
+          "speed_max": 32.0,
+          "size_start": 2.2,
+          "size_end": 0.4,
+          "gravity_y": 0.0,
+          "seed": 1101,
+          "life_stagger": 0.3,
+          "color": [245, 158, 11],
+          "window": [0.26, 1.0],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 1.0], [0.75, 0.75], [1.0, 0.0]] }
+          }
+        },
+        {
+          "count": 12,
+          "shape": "line",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "visual-center",
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 18.0,
+          "speed_max": 34.0,
+          "size_start": 2.3,
+          "size_end": 0.3,
+          "gravity_y": 0.0,
+          "seed": 1102,
+          "life_stagger": 0.25,
+          "color": [14, 165, 233],
+          "window": [0.26, 0.98],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 0.95], [0.7, 0.65], [1.0, 0.0]] }
+          }
+        },
+        {
+          "count": 8,
+          "shape": "circle",
+          "layer": "front",
+          "space": "world",
+          "anchor": "visual-center",
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 10.0,
+          "speed_max": 24.0,
+          "size_start": 1.8,
+          "size_end": 0.3,
+          "gravity_y": 20.0,
+          "seed": 1103,
+          "life_stagger": 0.3,
+          "color": [236, 72, 153],
+          "window": [0.28, 1.0],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.9], [0.75, 0.65], [1.0, 0.0]] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ag-twin-cross-slash",
+      "name": "十字双斩",
+      "description": "双击时依次劈出绯红与煌金两道交错斩痕，中心炸开菱形冲击波与金星火花。",
+      "applies_to": ["double_click"],
+      "pivot": "hotspot",
+      "playback": {
+        "duration_ms": 420,
+        "direction": "normal",
+        "repeat": "once",
+        "hold": "none",
+        "release": { "mode": "snap" }
+      },
+      "params": [
+        {
+          "key": "strength",
+          "type": "float",
+          "label": "斩击摆幅",
+          "group": "动作",
+          "default": 1.0,
+          "min": 0.3,
+          "max": 1.6,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "duration_ms",
+          "type": "float",
+          "label": "双斩时长",
+          "group": "节奏",
+          "default": 420.0,
+          "min": 220.0,
+          "max": 850.0,
+          "step": 10.0,
+          "unit": " ms"
+        }
+      ],
+      "presets": [
+        {
+          "name": "二连疾斩",
+          "values": { "strength": 1.0, "duration_ms": 300.0 }
+        },
+        {
+          "name": "十字破阵",
+          "values": { "strength": 1.35, "duration_ms": 520.0 }
+        }
+      ],
+      "channels": {
+        "rotate_deg": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.0], [0.22, -18.0], [0.54, 18.0], [1.0, 0.0]],
+          "amount": "strength"
+        },
+        "scale_along": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [0.22, 1.14], [0.46, 0.88], [0.68, 1.12], [1.0, 1.0]],
+          "amount": "strength"
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "line",
+          "layer": "front",
+          "space": "world",
+          "anchor": "hotspot",
+          "from": [-24.0, -22.0],
+          "to": [24.0, 22.0],
+          "stroke_width": 5.8,
+          "cap": "round",
+          "color": [225, 29, 72],
+          "window": [0.0, 0.6],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "trim_start": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [0.35, 0.0], [1.0, 0.9]] },
+            "trim_end": { "interpolation": "smoothstep", "keys": [[0.0, 0.12], [0.4, 1.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.08, 0.95], [0.6, 0.85], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "front",
+          "space": "world",
+          "anchor": "hotspot",
+          "from": [-24.0, -22.0],
+          "to": [24.0, 22.0],
+          "stroke_width": 2.2,
+          "cap": "round",
+          "color": [255, 241, 242],
+          "blend_mode": "add",
+          "window": [0.0, 0.56],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "trim_start": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [0.3, 0.0], [1.0, 0.92]] },
+            "trim_end": { "interpolation": "smoothstep", "keys": [[0.0, 0.15], [0.4, 1.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.08, 1.0], [0.55, 0.9], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "front",
+          "space": "world",
+          "anchor": "hotspot",
+          "from": [24.0, -22.0],
+          "to": [-24.0, 22.0],
+          "stroke_width": 5.8,
+          "cap": "round",
+          "color": [245, 158, 11],
+          "window": [0.22, 0.85],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "trim_start": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [0.35, 0.0], [1.0, 0.9]] },
+            "trim_end": { "interpolation": "smoothstep", "keys": [[0.0, 0.12], [0.4, 1.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.08, 0.95], [0.6, 0.85], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "front",
+          "space": "world",
+          "anchor": "hotspot",
+          "from": [24.0, -22.0],
+          "to": [-24.0, 22.0],
+          "stroke_width": 2.2,
+          "cap": "round",
+          "color": [254, 249, 195],
+          "blend_mode": "add",
+          "window": [0.22, 0.81],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "trim_start": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [0.3, 0.0], [1.0, 0.92]] },
+            "trim_end": { "interpolation": "smoothstep", "keys": [[0.0, 0.15], [0.4, 1.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.08, 1.0], [0.55, 0.9], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "hotspot",
+          "radius": 18.0,
+          "start_deg": -90.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 2.0,
+          "cap": "round",
+          "color": [251, 146, 60],
+          "wave": { "kind": "triangle", "base": 0.0, "amplitude": 3.5, "frequency": 4.0, "phase": 0.25, "decay": 0.0 },
+          "window": [0.28, 0.95],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 5.0], [1.0, 22.0]] },
+            "opacity": { "keys": [[0.0, 0.92], [0.55, 0.7], [1.0, 0.0]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 14,
+          "shape": "line",
+          "layer": "front",
+          "space": "world",
+          "anchor": "hotspot",
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 14.0,
+          "speed_max": 30.0,
+          "size_start": 2.2,
+          "size_end": 0.3,
+          "gravity_y": 14.0,
+          "seed": 1201,
+          "life_stagger": 0.3,
+          "color": [245, 158, 11],
+          "window": [0.22, 1.0],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.95], [0.75, 0.7], [1.0, 0.0]] }
+          }
+        },
+        {
+          "count": 8,
+          "shape": "star",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "hotspot",
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 12.0,
+          "speed_max": 26.0,
+          "size_start": 2.0,
+          "size_end": 0.4,
+          "gravity_y": 6.0,
+          "seed": 1202,
+          "life_stagger": 0.35,
+          "color": [225, 29, 72],
+          "window": [0.18, 0.96],
+          "window_outside": "hidden",
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.2, 0.9], [0.75, 0.65], [1.0, 0.0]] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ag-phantom-ribbon",
+      "name": "星屑漫游",
+      "description": "随飞行方向自适应展出一道前导青色激波弧与紫韵尾流，拖出丝滑光带并洒下循环星屑与速度线。",
+      "applies_to": ["move"],
+      "pivot": "hotspot",
+      "playback": {
+        "duration_ms": 900,
+        "direction": "normal",
+        "repeat": "loop",
+        "hold": "none",
+        "release": { "mode": "snap" }
+      },
+      "params": [
+        {
+          "key": "amount",
+          "type": "float",
+          "label": "形变强度",
+          "group": "手感",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 2.0,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "rainbow",
+          "type": "bool",
+          "label": "转向虹彩",
+          "group": "手感",
+          "default": true
+        },
+        {
+          "key": "trail",
+          "type": "bool",
+          "label": "流光尾迹",
+          "group": "尾迹",
+          "default": true
+        },
+        {
+          "key": "speed_min",
+          "type": "float",
+          "label": "起始速度",
+          "group": "尾迹",
+          "default": 240.0,
+          "min": 0.0,
+          "max": 1200.0,
+          "step": 20.0,
+          "unit": " px/s",
+          "enabled_when": ["trail"]
+        },
+        {
+          "key": "speed_max",
+          "type": "float",
+          "label": "上限速度",
+          "group": "尾迹",
+          "default": 1400.0,
+          "min": 400.0,
+          "max": 3200.0,
+          "step": 40.0,
+          "unit": " px/s",
+          "enabled_when": ["trail"]
+        },
+        {
+          "key": "trail_ms",
+          "type": "float",
+          "label": "尾迹时长",
+          "group": "尾迹",
+          "default": 140.0,
+          "min": 40.0,
+          "max": 350.0,
+          "step": 5.0,
+          "unit": " ms",
+          "enabled_when": ["trail"]
+        },
+        {
+          "key": "trail_width",
+          "type": "float",
+          "label": "尾迹宽度",
+          "group": "尾迹",
+          "default": 6.5,
+          "min": 1.0,
+          "max": 20.0,
+          "step": 0.5,
+          "unit": " px",
+          "enabled_when": ["trail"]
+        },
+        {
+          "key": "trail_opacity",
+          "type": "float",
+          "label": "尾迹浓度",
+          "group": "尾迹",
+          "default": 0.72,
+          "min": 0.1,
+          "max": 1.0,
+          "step": 0.05,
+          "enabled_when": ["trail"]
+        }
+      ],
+      "presets": [
+        {
+          "name": "轻盈星尘",
+          "values": { "amount": 0.75, "rainbow": false, "trail": true, "trail_ms": 110.0, "trail_width": 5.0, "trail_opacity": 0.55 }
+        },
+        {
+          "name": "极速幻彩",
+          "values": { "amount": 1.45, "rainbow": true, "trail": true, "trail_ms": 210.0, "trail_width": 9.0, "trail_opacity": 0.9 }
+        }
+      ],
+      "channels": {
+        "scale_along": {
+          "input": "speed",
+          "range": [0.0, 1800.0],
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [1.0, 1.22]],
+          "amount": "amount"
+        },
+        "stroke_scale": {
+          "input": "acceleration",
+          "range": [0.0, 42000.0],
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [1.0, 1.38]],
+          "amount": "amount"
+        },
+        "wave_amplitude": {
+          "input": "acceleration",
+          "range": [0.0, 46000.0],
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.0], [1.0, 1.6]],
+          "amount": "amount"
+        },
+        "shear": {
+          "input": "angular_velocity",
+          "range": [-900.0, 900.0],
+          "interpolation": "smoothstep",
+          "keys": [[0.0, -0.18], [0.5, 0.0], [1.0, 0.18]],
+          "amount": "amount"
+        },
+        "bend_tail": {
+          "input": "angular_velocity",
+          "range": [-900.0, 900.0],
+          "interpolation": "smoothstep",
+          "keys": [[0.0, -4.5], [0.5, 0.0], [1.0, 4.5]],
+          "amount": "amount"
+        },
+        "rotate_y_deg": {
+          "input": "angular_velocity",
+          "range": [-900.0, 900.0],
+          "interpolation": "smoothstep",
+          "keys": [[0.0, -34.0], [0.5, 0.0], [1.0, 34.0]],
+          "amount": "amount"
+        },
+        "hue_shift_deg": {
+          "input": "angular_velocity",
+          "range": [-900.0, 900.0],
+          "interpolation": "smoothstep",
+          "keys": [[0.0, -95.0], [0.5, 0.0], [1.0, 95.0]],
+          "amount": "amount",
+          "when": "rainbow"
+        },
+        "trail_opacity": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.0], [0.35, 0.55], [1.0, 1.0]],
+          "amount": "trail_opacity",
+          "when": "trail"
+        },
+        "overlay_opacity": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.0], [0.22, 0.9], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "velocity",
+          "anchor": "hotspot",
+          "offset": [0.0, -2.0],
+          "radius": 16.0,
+          "start_deg": -145.0,
+          "sweep_deg": 110.0,
+          "squash_y": 0.55,
+          "stroke_width": 2.4,
+          "cap": "round",
+          "color": [56, 189, 248],
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "scale": { "wave": { "kind": "sine", "base": 1.0, "amplitude": 0.08, "frequency": 1.0, "phase": 0.0, "decay": 0.0 } },
+            "opacity": { "wave": { "kind": "sine", "base": 0.72, "amplitude": 0.18, "frequency": 1.0, "phase": 0.0, "decay": 0.0 } }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "velocity",
+          "anchor": "hotspot",
+          "offset": [0.0, 8.0],
+          "radius": 22.0,
+          "start_deg": -140.0,
+          "sweep_deg": 100.0,
+          "squash_y": 0.45,
+          "stroke_width": 2.0,
+          "cap": "round",
+          "color": [167, 139, 250],
+          "wave": { "kind": "sine", "base": 0.0, "amplitude": 1.2, "frequency": 4.0, "phase": 0.0, "decay": 0.0 },
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "wave_phase": { "keys": [[0.0, 0.0], [1.0, 2.0]] },
+            "opacity": { "keys": [[0.0, 0.75], [0.5, 0.9], [1.0, 0.75]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 14,
+          "shape": "star",
+          "layer": "front",
+          "space": "velocity",
+          "anchor": "hotspot",
+          "offset": [0.0, 6.0],
+          "angle_deg": 90.0,
+          "spread_deg": 75.0,
+          "speed_min": 14.0,
+          "speed_max": 30.0,
+          "size_start": 2.1,
+          "size_end": 0.4,
+          "gravity_y": 0.0,
+          "seed": 1301,
+          "life_stagger": 0.0,
+          "color": [251, 191, 36]
+        },
+        {
+          "count": 10,
+          "shape": "line",
+          "layer": "behind",
+          "space": "velocity",
+          "anchor": "hotspot",
+          "offset": [0.0, 4.0],
+          "angle_deg": 90.0,
+          "spread_deg": 52.0,
+          "speed_min": 18.0,
+          "speed_max": 34.0,
+          "size_start": 1.9,
+          "size_end": 0.3,
+          "gravity_y": 0.0,
+          "seed": 1302,
+          "life_stagger": 0.0,
+          "color": [56, 189, 248]
+        }
+      ]
+    },
+    {
+      "id": "ag-warp-comet",
+      "name": "曲速星门",
+      "description": "高速甩动突破阈值时不再缩成圆点，而是拉伸成流线战机并展开双曲速环、金色激波锥、离子尾焰与超空间星轨！",
+      "applies_to": ["move"],
+      "pivot": "hotspot",
+      "move_driver": "threshold",
+      "playback": {
+        "duration_ms": 720,
+        "direction": "normal",
+        "repeat": "loop",
+        "hold": "none",
+        "release": { "mode": "snap" }
+      },
+      "params": [
+        {
+          "key": "speed_threshold",
+          "type": "float",
+          "label": "跃迁触发速度",
+          "group": "触发",
+          "default": 640.0,
+          "min": 180.0,
+          "max": 3200.0,
+          "step": 20.0,
+          "unit": " px/s"
+        },
+        {
+          "key": "release_ratio",
+          "type": "float",
+          "label": "退回比例",
+          "group": "触发",
+          "default": 0.65,
+          "min": 0.2,
+          "max": 1.0,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "smoothing_ms",
+          "type": "float",
+          "label": "速度平滑",
+          "group": "触发",
+          "default": 24.0,
+          "min": 5.0,
+          "max": 120.0,
+          "step": 1.0,
+          "unit": " ms"
+        },
+        {
+          "key": "attack_ms",
+          "type": "float",
+          "label": "展开时长",
+          "group": "触发",
+          "default": 75.0,
+          "min": 30.0,
+          "max": 260.0,
+          "step": 5.0,
+          "unit": " ms"
+        },
+        {
+          "key": "release_ms",
+          "type": "float",
+          "label": "复原时长",
+          "group": "触发",
+          "default": 150.0,
+          "min": 40.0,
+          "max": 420.0,
+          "step": 5.0,
+          "unit": " ms"
+        },
+        {
+          "key": "trail",
+          "type": "bool",
+          "label": "曲速细尾",
+          "group": "尾迹",
+          "default": true
+        },
+        {
+          "key": "trail_ms",
+          "type": "float",
+          "label": "尾迹时长",
+          "group": "尾迹",
+          "default": 120.0,
+          "min": 40.0,
+          "max": 350.0,
+          "step": 5.0,
+          "unit": " ms",
+          "enabled_when": ["trail"]
+        },
+        {
+          "key": "trail_width",
+          "type": "float",
+          "label": "尾迹宽度",
+          "group": "尾迹",
+          "default": 4.5,
+          "min": 1.0,
+          "max": 18.0,
+          "step": 0.5,
+          "unit": " px",
+          "enabled_when": ["trail"]
+        },
+        {
+          "key": "intensity",
+          "type": "float",
+          "label": "尾迹浓度",
+          "group": "尾迹",
+          "default": 0.62,
+          "min": 0.1,
+          "max": 1.0,
+          "step": 0.05,
+          "enabled_when": ["trail"]
+        }
+      ],
+      "presets": [
+        {
+          "name": "轻快跃迁",
+          "values": { "speed_threshold": 520.0, "trail_ms": 95.0, "trail_width": 3.5, "intensity": 0.48 }
+        },
+        {
+          "name": "超光速航行",
+          "values": { "speed_threshold": 640.0, "trail_ms": 180.0, "trail_width": 6.5, "intensity": 0.85 }
+        }
+      ],
+      "channels": {
+        "scale_along": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [1.0, 1.24]]
+        },
+        "scale_across": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [1.0, 0.84]]
+        },
+        "stroke_scale": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [1.0, 1.28]]
+        },
+        "hue_shift_deg": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.0], [1.0, 48.0]]
+        },
+        "trail_opacity": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.0], [0.45, 0.85], [1.0, 1.0]],
+          "amount": "intensity",
+          "when": "trail"
+        },
+        "overlay_opacity": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.0], [0.2, 0.95], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "velocity",
+          "anchor": "hotspot",
+          "offset": [0.0, 10.0],
+          "radius": 18.0,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "squash_y": 0.34,
+          "stroke_width": 2.8,
+          "cap": "round",
+          "color": [14, 165, 233],
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "scale": { "wave": { "kind": "sine", "base": 1.0, "amplitude": 0.14, "frequency": 1.0, "phase": 0.0, "decay": 0.0 } },
+            "opacity": { "wave": { "kind": "sine", "base": 0.82, "amplitude": 0.16, "frequency": 1.0, "phase": 0.0, "decay": 0.0 } }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "velocity",
+          "anchor": "hotspot",
+          "offset": [0.0, 22.0],
+          "radius": 13.5,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "squash_y": 0.34,
+          "stroke_width": 2.2,
+          "cap": "round",
+          "color": [139, 92, 246],
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "scale": { "wave": { "kind": "sine", "base": 1.0, "amplitude": 0.16, "frequency": 1.0, "phase": 0.5, "decay": 0.0 } },
+            "opacity": { "wave": { "kind": "sine", "base": 0.72, "amplitude": 0.2, "frequency": 1.0, "phase": 0.5, "decay": 0.0 } }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "velocity",
+          "anchor": "hotspot",
+          "offset": [0.0, -1.5],
+          "radius": 11.5,
+          "start_deg": -142.0,
+          "sweep_deg": 104.0,
+          "squash_y": 0.85,
+          "stroke_width": 2.6,
+          "cap": "round",
+          "color": [250, 204, 21],
+          "blend_mode": "add",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "opacity": { "wave": { "kind": "sine", "base": 0.85, "amplitude": 0.15, "frequency": 2.0, "phase": 0.0, "decay": 0.0 } }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "behind",
+          "space": "velocity",
+          "anchor": "hotspot",
+          "from": [-8.0, 6.0],
+          "to": [-10.0, 28.0],
+          "stroke_width": 2.4,
+          "cap": "round",
+          "color": [56, 189, 248],
+          "wave": { "kind": "sine", "base": 0.0, "amplitude": 1.2, "frequency": 3.5, "phase": 0.0, "decay": 0.0 },
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "wave_phase": { "keys": [[0.0, 0.0], [1.0, 3.0]] },
+            "opacity": { "keys": [[0.0, 0.85], [0.5, 1.0], [1.0, 0.85]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "behind",
+          "space": "velocity",
+          "anchor": "hotspot",
+          "from": [8.0, 6.0],
+          "to": [10.0, 28.0],
+          "stroke_width": 2.4,
+          "cap": "round",
+          "color": [56, 189, 248],
+          "wave": { "kind": "sine", "base": 0.0, "amplitude": 1.2, "frequency": 3.5, "phase": 0.5, "decay": 0.0 },
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "wave_phase": { "keys": [[0.0, 0.5], [1.0, 3.5]] },
+            "opacity": { "keys": [[0.0, 0.85], [0.5, 1.0], [1.0, 0.85]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 16,
+          "shape": "line",
+          "layer": "behind",
+          "space": "velocity",
+          "anchor": "hotspot",
+          "offset": [0.0, 8.0],
+          "angle_deg": 90.0,
+          "spread_deg": 42.0,
+          "speed_min": 18.0,
+          "speed_max": 32.0,
+          "size_start": 2.4,
+          "size_end": 0.4,
+          "gravity_y": 0.0,
+          "seed": 1401,
+          "life_stagger": 0.0,
+          "color": [56, 189, 248]
+        },
+        {
+          "count": 10,
+          "shape": "star",
+          "layer": "front",
+          "space": "velocity",
+          "anchor": "hotspot",
+          "offset": [0.0, 12.0],
+          "angle_deg": 90.0,
+          "spread_deg": 60.0,
+          "speed_min": 12.0,
+          "speed_max": 26.0,
+          "size_start": 2.0,
+          "size_end": 0.4,
+          "gravity_y": 0.0,
+          "seed": 1402,
+          "life_stagger": 0.0,
+          "color": [250, 204, 21]
+        }
+      ]
+    },
+    {
+      "id": "ag-prism-flip",
+      "name": "棱镜翻转",
+      "description": "切换光标时如水晶卡片般 3D 翻转入场，伴随青色折射环、金色扫光与晶星迸发。",
+      "applies_to": ["switch"],
+      "pivot": "visual-center",
+      "params": [
+        {
+          "key": "strength",
+          "type": "float",
+          "label": "翻转幅度",
+          "group": "动作",
+          "default": 1.0,
+          "min": 0.2,
+          "max": 1.5,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "prism_glint",
+          "type": "bool",
+          "label": "棱镜色散",
+          "group": "光效",
+          "default": true
+        }
+      ],
+      "presets": [
+        {
+          "name": "利落翻牌",
+          "values": { "strength": 0.9, "prism_glint": false }
+        },
+        {
+          "name": "幻彩折射",
+          "values": { "strength": 1.2, "prism_glint": true }
+        }
+      ],
+      "channels": {
+        "rotate_y_deg": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 86.0], [0.58, -14.0], [1.0, 0.0]],
+          "amount": "strength"
+        },
+        "rotate_deg": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, -18.0], [0.62, 4.0], [1.0, 0.0]],
+          "amount": "strength"
+        },
+        "scale_uniform": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.78], [0.6, 1.08], [1.0, 1.0]],
+          "amount": "strength"
+        },
+        "hue_shift_deg": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 110.0], [0.65, 20.0], [1.0, 0.0]],
+          "amount": "strength",
+          "when": "prism_glint"
+        },
+        "stroke_scale": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.35], [1.0, 1.0]],
+          "when": "prism_glint"
+        },
+        "opacity": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.4], [0.4, 0.95], [1.0, 1.0]]
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 20.0,
+          "start_deg": -90.0,
+          "sweep_deg": 360.0,
+          "squash_y": 0.48,
+          "tilt_deg": -24.0,
+          "stroke_width": 2.4,
+          "cap": "round",
+          "color": [6, 182, 212],
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "scale": { "interpolation": "smoothstep", "keys": [[0.0, 0.45], [0.55, 1.15], [1.0, 1.35]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, 90.0]] },
+            "hue_shift_deg": { "keys": [[0.0, 0.0], [1.0, 140.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.12, 0.95], [0.6, 0.78], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "front",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "from": [-20.0, 18.0],
+          "to": [20.0, -18.0],
+          "stroke_width": 2.6,
+          "cap": "round",
+          "color": [250, 204, 21],
+          "blend_mode": "add",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "trim_start": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [0.3, 0.0], [1.0, 0.9]] },
+            "trim_end": { "interpolation": "smoothstep", "keys": [[0.0, 0.1], [0.4, 1.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 1.0], [0.7, 0.85], [1.0, 0.0]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 8,
+          "shape": "star",
+          "layer": "front",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 10.0,
+          "speed_max": 24.0,
+          "size_start": 2.0,
+          "size_end": 0.3,
+          "gravity_y": 0.0,
+          "seed": 1501,
+          "life_stagger": 0.25,
+          "color": [56, 189, 248],
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.18, 0.95], [0.7, 0.65], [1.0, 0.0]] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ag-jelly-warp",
+      "name": "波纹凝形",
+      "description": "切换光标时带着翠绿全息波纹环、旋扭张力与液态珠滴凝结成形，Q 弹回稳。",
+      "applies_to": ["switch"],
+      "pivot": "visual-center",
+      "params": [
+        {
+          "key": "strength",
+          "type": "float",
+          "label": "波动强度",
+          "group": "动作",
+          "default": 1.0,
+          "min": 0.2,
+          "max": 1.6,
+          "step": 0.05,
+          "unit": "×"
+        }
+      ],
+      "presets": [
+        {
+          "name": "微澜凝形",
+          "values": { "strength": 0.65 }
+        },
+        {
+          "name": "果冻旋涡",
+          "values": { "strength": 1.35 }
+        }
+      ],
+      "channels": {
+        "wave_amplitude": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 4.5], [0.5, 1.5], [1.0, 0.0]],
+          "amount": "strength"
+        },
+        "wave_frequency": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 9.0], [1.0, 5.0]]
+        },
+        "twist_deg": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, -28.0], [0.6, 8.0], [1.0, 0.0]],
+          "amount": "strength"
+        },
+        "scale_along": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.72], [0.52, 1.14], [1.0, 1.0]],
+          "amount": "strength"
+        },
+        "scale_across": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.28], [0.52, 0.9], [1.0, 1.0]],
+          "amount": "strength"
+        },
+        "opacity": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 0.35], [0.45, 0.95], [1.0, 1.0]]
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 18.0,
+          "start_deg": -90.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 2.4,
+          "cap": "round",
+          "color": [16, 185, 129],
+          "wave": { "kind": "sine", "base": 0.0, "amplitude": 2.8, "frequency": 7.0, "phase": 0.0, "decay": 0.0 },
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 6.0], [1.0, 26.0]] },
+            "wave_phase": { "keys": [[0.0, 0.0], [1.0, 1.5]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.12, 0.92], [0.65, 0.72], [1.0, 0.0]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 10,
+          "shape": "circle",
+          "layer": "front",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 10.0,
+          "speed_max": 24.0,
+          "size_start": 2.0,
+          "size_end": 0.3,
+          "gravity_y": 10.0,
+          "seed": 1601,
+          "life_stagger": 0.2,
+          "color": [52, 211, 153],
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.16, 0.92], [0.72, 0.65], [1.0, 0.0]] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ag-gyro-whip",
+      "name": "星盘滚轮",
+      "description": "滚轮拨动时在「事件动画 → 中键 → 滚轮」触发阻尼甩摆与随滚向正反镜像旋转的三层星盘齿轮，并洒出金星火花。",
+      "applies_to": ["scroll"],
+      "pivot": "visual-center",
+      "playback": {
+        "duration_ms": 420,
+        "direction": "normal",
+        "repeat": "once",
+        "hold": "none",
+        "release": { "mode": "snap" }
+      },
+      "params": [
+        {
+          "key": "angle",
+          "type": "float",
+          "label": "摆动角度",
+          "group": "手感",
+          "default": 1.0,
+          "min": 0.2,
+          "max": 2.0,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "whip",
+          "type": "float",
+          "label": "尾部甩弯",
+          "group": "手感",
+          "default": 1.0,
+          "min": 0.0,
+          "max": 2.0,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "duration_ms",
+          "type": "float",
+          "label": "回荡时长",
+          "group": "节奏",
+          "default": 420.0,
+          "min": 180.0,
+          "max": 900.0,
+          "step": 10.0,
+          "unit": " ms"
+        }
+      ],
+      "presets": [
+        {
+          "name": "机械棘轮",
+          "values": { "angle": 0.85, "whip": 0.35, "duration_ms": 260.0 }
+        },
+        {
+          "name": "星轨狂转",
+          "values": { "angle": 1.35, "whip": 1.4, "duration_ms": 540.0 }
+        }
+      ],
+      "channels": {
+        "rotate_deg": {
+          "wave": { "kind": "damped_sine", "base": 0.0, "amplitude": 26.0, "frequency": 2.5, "phase": 0.0, "decay": 3.2 },
+          "amount": "angle"
+        },
+        "bend_tail": {
+          "wave": { "kind": "damped_sine", "base": 0.0, "amplitude": 6.5, "frequency": 2.0, "phase": 0.0, "decay": 3.0 },
+          "amount": "whip"
+        },
+        "rotate_x_deg": {
+          "wave": { "kind": "pulse", "base": 0.0, "amplitude": 28.0, "frequency": 1.0, "phase": 0.0, "decay": 1.6 },
+          "amount": "angle"
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "visual-center",
+          "radius": 23.0,
+          "start_deg": -90.0,
+          "sweep_deg": 220.0,
+          "stroke_width": 2.6,
+          "cap": "round",
+          "color": [14, 165, 233],
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.2], [0.35, 1.0], [1.0, 1.0]] },
+            "rotate_deg": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 220.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.95], [0.7, 0.8], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "world",
+          "anchor": "visual-center",
+          "radius": 17.0,
+          "start_deg": 90.0,
+          "sweep_deg": -200.0,
+          "stroke_width": 2.2,
+          "cap": "round",
+          "color": [245, 158, 11],
+          "tracks": {
+            "progress": { "interpolation": "smoothstep", "keys": [[0.0, 0.15], [0.35, 1.0], [1.0, 1.0]] },
+            "rotate_deg": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, -240.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.1, 0.95], [0.7, 0.8], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "world",
+          "anchor": "visual-center",
+          "radius": 26.0,
+          "start_deg": -90.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 1.6,
+          "cap": "round",
+          "color": [139, 92, 246],
+          "wave": { "kind": "triangle", "base": 0.0, "amplitude": 2.4, "frequency": 12.0, "phase": 0.0, "decay": 0.0 },
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "rotate_deg": { "interpolation": "smoothstep", "keys": [[0.0, 0.0], [1.0, 150.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.12, 0.82], [0.7, 0.65], [1.0, 0.0]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 10,
+          "shape": "star",
+          "layer": "front",
+          "space": "world",
+          "anchor": "visual-center",
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 12.0,
+          "speed_max": 28.0,
+          "size_start": 2.0,
+          "size_end": 0.3,
+          "gravity_y": 0.0,
+          "seed": 1701,
+          "life_stagger": 0.25,
+          "color": [250, 204, 21],
+          "tracks": {
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 0.95], [0.72, 0.7], [1.0, 0.0]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, 110.0]] }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ag-starlight-beacon",
+      "name": "星辉寻针",
+      "description": "晃动寻针时强制还原完整放大光标（不受圆点形态遮蔽），并点亮彩虹声呐环、旋转十字星芒与八角星爆！",
+      "applies_to": ["finder"],
+      "pivot": "visual-center",
+      "playback": {
+        "duration_ms": 750,
+        "direction": "normal",
+        "repeat": "loop",
+        "hold": "none",
+        "release": { "mode": "snap" }
+      },
+      "params": [
+        {
+          "key": "gain",
+          "type": "float",
+          "label": "放大倍数增益",
+          "group": "动作",
+          "default": 1.0,
+          "min": 0.4,
+          "max": 2.0,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "rainbow",
+          "type": "bool",
+          "label": "霓虹光谱",
+          "group": "光效",
+          "default": true
+        }
+      ],
+      "presets": [
+        {
+          "name": "醒目信标",
+          "values": { "gain": 0.9, "rainbow": false }
+        },
+        {
+          "name": "霓虹狂潮",
+          "values": { "gain": 1.35, "rainbow": true }
+        }
+      ],
+      "channels": {
+        "scale_uniform": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [0.45, 2.1], [0.72, 1.9], [1.0, 2.8]],
+          "amount": "gain"
+        },
+        "hue_shift_deg": {
+          "keys": [[0.0, 0.0], [1.0, 360.0]],
+          "when": "rainbow"
+        },
+        "stroke_scale": {
+          "interpolation": "smoothstep",
+          "keys": [[0.0, 1.0], [0.5, 1.45], [1.0, 1.75]],
+          "amount": "gain"
+        },
+        "rotate_deg": {
+          "wave": { "kind": "damped_sine", "base": 0.0, "amplitude": 14.0, "frequency": 3.0, "phase": 0.0, "decay": 1.4 },
+          "amount": "gain"
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 24.0,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 3.0,
+          "cap": "round",
+          "color": [245, 158, 11],
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 13.0], [1.0, 34.0]] },
+            "hue_shift_deg": { "keys": [[0.0, 0.0], [1.0, 360.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.15, 0.95], [0.7, 0.72], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 22.0,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 2.4,
+          "cap": "round",
+          "color": [6, 182, 212],
+          "window": [0.35, 1.0],
+          "window_outside": "hidden",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "radius": { "interpolation": "smoothstep", "keys": [[0.0, 11.0], [1.0, 33.0]] },
+            "opacity": { "keys": [[0.0, 0.0], [0.18, 0.9], [0.75, 0.65], [1.0, 0.0]] }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "front",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "from": [-31.0, 0.0],
+          "to": [31.0, 0.0],
+          "stroke_width": 2.2,
+          "cap": "round",
+          "color": [250, 204, 21],
+          "blend_mode": "add",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, 180.0]] },
+            "opacity": { "wave": { "kind": "sine", "base": 0.72, "amplitude": 0.25, "frequency": 1.0, "phase": 0.0, "decay": 0.0 } }
+          }
+        },
+        {
+          "shape": "line",
+          "layer": "front",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "from": [0.0, -31.0],
+          "to": [0.0, 31.0],
+          "stroke_width": 2.2,
+          "cap": "round",
+          "color": [250, 204, 21],
+          "blend_mode": "add",
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, 180.0]] },
+            "opacity": { "wave": { "kind": "sine", "base": 0.72, "amplitude": 0.25, "frequency": 1.0, "phase": 0.0, "decay": 0.0 } }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 23.0,
+          "start_deg": -90.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 1.8,
+          "cap": "round",
+          "color": [217, 70, 239],
+          "wave": { "kind": "triangle", "base": 0.0, "amplitude": 3.4, "frequency": 8.0, "phase": 0.0, "decay": 0.0 },
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, -180.0]] },
+            "opacity": { "keys": [[0.0, 0.72], [0.5, 0.92], [1.0, 0.72]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 16,
+          "shape": "star",
+          "layer": "front",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "angle_deg": 0.0,
+          "spread_deg": 360.0,
+          "speed_min": 14.0,
+          "speed_max": 30.0,
+          "size_start": 2.3,
+          "size_end": 0.5,
+          "gravity_y": 0.0,
+          "seed": 1801,
+          "life_stagger": 0.0,
+          "color": [250, 204, 21]
+        }
+      ]
+    },
+    {
+      "id": "ag-astral-levitate",
+      "name": "星辉悬浮",
+      "description": "待机或悬停链接时进入失重漂浮，双轨交叉星仪与双颗发光行星持续公转并升起星尘。",
+      "applies_to": ["context"],
+      "pivot": "visual-center",
+      "playback": {
+        "duration_ms": 2800,
+        "direction": "normal",
+        "repeat": "loop",
+        "hold": "none",
+        "release": { "mode": "snap" }
+      },
+      "params": [
+        {
+          "key": "period_ms",
+          "type": "float",
+          "label": "悬浮周期",
+          "group": "节奏",
+          "default": 2800.0,
+          "min": 400.0,
+          "max": 8000.0,
+          "step": 50.0,
+          "unit": " ms"
+        },
+        {
+          "key": "amplitude",
+          "type": "float",
+          "label": "浮动幅度",
+          "group": "动作",
+          "default": 1.0,
+          "min": 0.2,
+          "max": 2.0,
+          "step": 0.05,
+          "unit": "×"
+        }
+      ],
+      "presets": [
+        {
+          "name": "静谧漂浮",
+          "values": { "period_ms": 3600.0, "amplitude": 0.65 }
+        },
+        {
+          "name": "灵动星仪",
+          "values": { "period_ms": 1800.0, "amplitude": 1.25 }
+        }
+      ],
+      "channels": {
+        "translate_screen_y": {
+          "wave": { "kind": "sine", "base": 0.0, "amplitude": 2.6, "frequency": 1.0, "phase": 0.0, "decay": 0.0 },
+          "amount": "amplitude"
+        },
+        "rotate_deg": {
+          "wave": { "kind": "sine", "base": 0.0, "amplitude": 4.2, "frequency": 1.0, "phase": 0.25, "decay": 0.0 },
+          "amount": "amplitude"
+        },
+        "rotate_y_deg": {
+          "wave": { "kind": "sine", "base": 0.0, "amplitude": 15.0, "frequency": 1.0, "phase": 0.0, "decay": 0.0 },
+          "amount": "amplitude"
+        },
+        "scale_uniform": {
+          "wave": { "kind": "sine", "base": 1.0, "amplitude": 0.04, "frequency": 1.0, "phase": 0.25, "decay": 0.0 },
+          "amount": "amplitude"
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 23.0,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "squash_y": 0.38,
+          "tilt_deg": -24.0,
+          "stroke_width": 1.5,
+          "cap": "round",
+          "color": [14, 165, 233],
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.72], [0.5, 0.9], [1.0, 0.72]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 19.0,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "squash_y": 0.42,
+          "tilt_deg": 36.0,
+          "stroke_width": 1.5,
+          "cap": "round",
+          "color": [139, 92, 246],
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "opacity": { "keys": [[0.0, 0.68], [0.5, 0.88], [1.0, 0.68]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 23.0,
+          "start_deg": 0.0,
+          "sweep_deg": 12.0,
+          "squash_y": 0.38,
+          "tilt_deg": -24.0,
+          "stroke_width": 4.4,
+          "cap": "round",
+          "color": [56, 189, 248],
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "start_deg": { "keys": [[0.0, 0.0], [1.0, 360.0]] },
+            "opacity": { "keys": [[0.0, 0.95], [1.0, 0.95]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "front",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 19.0,
+          "start_deg": 180.0,
+          "sweep_deg": 12.0,
+          "squash_y": 0.42,
+          "tilt_deg": 36.0,
+          "stroke_width": 4.2,
+          "cap": "round",
+          "color": [250, 204, 21],
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "start_deg": { "keys": [[0.0, 180.0], [1.0, -180.0]] },
+            "opacity": { "keys": [[0.0, 0.95], [1.0, 0.95]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 10,
+          "shape": "star",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "angle_deg": -90.0,
+          "spread_deg": 150.0,
+          "speed_min": 8.0,
+          "speed_max": 18.0,
+          "size_start": 1.8,
+          "size_end": 0.4,
+          "gravity_y": -10.0,
+          "seed": 1901,
+          "life_stagger": 0.0,
+          "color": [251, 191, 36]
+        }
+      ]
+    },
+    {
+      "id": "ag-arcane-overclock",
+      "name": "魔导共振",
+      "description": "等待或拖拽时展开反向旋转的翠金双生符文弧与青色波纹环，伴随全光谱流转与浮升像素。",
+      "applies_to": ["context"],
+      "pivot": "visual-center",
+      "playback": {
+        "duration_ms": 1400,
+        "direction": "normal",
+        "repeat": "loop",
+        "hold": "none",
+        "release": { "mode": "snap" }
+      },
+      "params": [
+        {
+          "key": "period_ms",
+          "type": "float",
+          "label": "共振周期",
+          "group": "节奏",
+          "default": 1400.0,
+          "min": 300.0,
+          "max": 6000.0,
+          "step": 50.0,
+          "unit": " ms"
+        },
+        {
+          "key": "intensity",
+          "type": "float",
+          "label": "共振强度",
+          "group": "动作",
+          "default": 1.0,
+          "min": 0.2,
+          "max": 2.0,
+          "step": 0.05,
+          "unit": "×"
+        },
+        {
+          "key": "rainbow",
+          "type": "bool",
+          "label": "光谱流转",
+          "group": "光效",
+          "default": true
+        }
+      ],
+      "presets": [
+        {
+          "name": "专注脉冲",
+          "values": { "period_ms": 1800.0, "intensity": 0.7, "rainbow": false }
+        },
+        {
+          "name": "炫彩超频",
+          "values": { "period_ms": 950.0, "intensity": 1.35, "rainbow": true }
+        }
+      ],
+      "channels": {
+        "hue_shift_deg": {
+          "keys": [[0.0, 0.0], [1.0, 360.0]],
+          "when": "rainbow"
+        },
+        "stroke_scale": {
+          "wave": { "kind": "sine", "base": 1.15, "amplitude": 0.2, "frequency": 1.0, "phase": 0.0, "decay": 0.0 },
+          "amount": "intensity"
+        },
+        "wave_amplitude": {
+          "wave": { "kind": "sine", "base": 0.0, "amplitude": 0.9, "frequency": 2.0, "phase": 0.0, "decay": 0.0 },
+          "amount": "intensity"
+        },
+        "twist_deg": {
+          "wave": { "kind": "sine", "base": 0.0, "amplitude": 6.0, "frequency": 1.0, "phase": 0.25, "decay": 0.0 },
+          "amount": "intensity"
+        },
+        "overlay_opacity": {
+          "keys": [[0.0, 1.0], [1.0, 1.0]]
+        }
+      },
+      "overlay_paths": [
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 22.0,
+          "start_deg": -90.0,
+          "sweep_deg": 110.0,
+          "stroke_width": 2.6,
+          "cap": "round",
+          "color": [16, 185, 129],
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, 360.0]] },
+            "hue_shift_deg": { "keys": [[0.0, 0.0], [1.0, 360.0]] },
+            "opacity": { "keys": [[0.0, 0.9], [1.0, 0.9]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 22.0,
+          "start_deg": 90.0,
+          "sweep_deg": 110.0,
+          "stroke_width": 2.6,
+          "cap": "round",
+          "color": [245, 158, 11],
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, 360.0]] },
+            "hue_shift_deg": { "keys": [[0.0, 0.0], [1.0, 360.0]] },
+            "opacity": { "keys": [[0.0, 0.9], [1.0, 0.9]] }
+          }
+        },
+        {
+          "shape": "arc",
+          "layer": "behind",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "radius": 15.0,
+          "start_deg": 0.0,
+          "sweep_deg": 360.0,
+          "stroke_width": 1.6,
+          "cap": "round",
+          "color": [6, 182, 212],
+          "wave": { "kind": "sine", "base": 0.0, "amplitude": 1.8, "frequency": 6.0, "phase": 0.0, "decay": 0.0 },
+          "tracks": {
+            "progress": { "keys": [[0.0, 1.0], [1.0, 1.0]] },
+            "rotate_deg": { "keys": [[0.0, 0.0], [1.0, -360.0]] },
+            "wave_phase": { "keys": [[0.0, 0.0], [1.0, 2.0]] },
+            "opacity": { "keys": [[0.0, 0.85], [1.0, 0.85]] }
+          }
+        }
+      ],
+      "emitters": [
+        {
+          "count": 10,
+          "shape": "square",
+          "layer": "front",
+          "space": "cursor",
+          "anchor": "visual-center",
+          "angle_deg": -90.0,
+          "spread_deg": 180.0,
+          "speed_min": 10.0,
+          "speed_max": 22.0,
+          "size_start": 1.7,
+          "size_end": 0.3,
+          "gravity_y": -12.0,
+          "seed": 2001,
+          "life_stagger": 0.0,
+          "color": [52, 211, 153]
+        }
+      ]
+    }
+  ],
+  "presets": {
+    "move": { "motion": "ag-warp-comet" },
+    "switch": { "motion": "ag-prism-flip", "duration_ms": 260 },
+    "click_left": { "motion": "ag-katana-slash", "duration_ms": 280 },
+    "click_right": { "motion": "ag-portal-bloom", "duration_ms": 340 },
+    "click_middle": { "motion": "ag-radar-ping", "duration_ms": 300 },
+    "double_click_left": { "motion": "ag-supernova-burst", "duration_ms": 460 },
+    "double_click_right": { "motion": "ag-twin-cross-slash", "duration_ms": 420 },
+    "double_click_middle": { "motion": "ag-supernova-burst", "duration_ms": 460 },
+    "long_press_left": { "motion": "ag-astral-bow", "duration_ms": 850 },
+    "long_press_right": { "motion": "ag-void-eclipse", "duration_ms": 950 },
+    "long_press_middle": { "motion": "ag-alchemist-circle", "duration_ms": 920 },
+    "scroll": { "motion": "ag-gyro-whip", "duration_ms": 420 },
+    "finder": { "motion": "ag-starlight-beacon" },
+    "hover-link": { "motion": "ag-astral-levitate" },
+    "busy": { "motion": "ag-arcane-overclock" },
+    "dragging": { "motion": "ag-arcane-overclock" },
+    "text-selecting": { "motion": "ag-astral-levitate" }
+  }
+}
